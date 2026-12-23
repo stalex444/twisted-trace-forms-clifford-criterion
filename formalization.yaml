@@ -1,0 +1,449 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+# Review status: self-assessed by the author. New entry. Lean 4.35.0-rc2 / Mathlib 065356127b1d.
+
+project:
+  name: "Clifford sets for the twisted trace forms on C^4: when the complex entry is nonzero, one exists exactly when the two real entries have opposite signs, it fixes the form up to a real scale, and the quartic x^4 = x + 1 is an instance"
+  description: >-
+    Eleven compared statements about 4 x 4 complex matrices. A quartic number
+    field with two real places and one complex place embeds into C^4 by a ->
+    (s1 a, s2 a, s3 a, conj (s3 a)), and multiplication by a field element is
+    then the diagonal matrix D x = diag(x1, x2, z, conj z), x = (x1, x2, z) in
+    R x R x C; no number field appears in the statements. A matrix E is
+    self-adjoint for G when E^H G = G E. A Clifford set for G is four matrices,
+    each self-adjoint for G, pairwise anticommuting, with squares +1, +1, +1,
+    -1. The twisted trace form twisted g0 g1 g, for real g0, g1 and complex g,
+    is the Hermitian matrix diag(g0, g1) + [[0, g], [conj g, 0]]. (1) A matrix
+    G has (D x)^H G = G (D x) for every x exactly when it vanishes off the
+    entries (0,0), (1,1), (2,3), (3,2); (2) the Hermitian ones are exactly the
+    twisted trace forms. (3) If g0 or g1 is nonzero, a matrix E self-adjoint
+    for twisted g0 g1 g with E^2 = -1 exists exactly when g0 g1 < 0. (4) If g
+    is nonzero, twisted g0 g1 g has a Clifford set exactly when g0 g1 < 0. (5)
+    A matrix G with a Clifford set and determinant 0 is 0. (6) A matrix
+    commuting with four pairwise anticommuting 4 x 4 complex matrices with
+    squares +1, +1, +1, -1 is a scalar matrix. (7) If E is a Clifford set for
+    a nonzero Hermitian G, every Hermitian G' for which each E i is
+    self-adjoint is a real multiple of G. (8) A nonzero Hermitian G satisfies
+    the condition of (1) and has a Clifford set exactly when G = twisted g0
+    g1 g with g nonzero and g0 g1 < 0. (9) For two distinct real roots r0,
+    r1 of x^4 = x + 1 and any complex root z, twisted r0 r1 z has a Clifford
+    set. (10) twisted 1 1 1 has no Clifford set. (11) Non-vacuity of (9): x^4
+    = x + 1 has two distinct real roots and a non-real complex root. The entry
+    is source-based. Statement 6 is Pauli's lemma on the Dirac matrices (1936);
+    statement 7 is the uniqueness, up to a real factor, of the Hermitian form
+    for which the generators are self-adjoint (Besnard and Bizi 2018,
+    Proposition 7; Sanders 2010, Theorem 3.5 and its proof, with squares
+    +1, -1, -1, -1); statements 1 and 2 are the case E = C^4, with fixed
+    algebra R x R x C, of the description of the Hermitian forms compatible with an etale algebra with
+    involution as scaled trace forms (Bayer-Fluckiger, Lee and Parimala 2018).
+    All are proved here independently, in coordinates, without the Clifford
+    algebra library of Mathlib. Statements 4 and 8, which state the criterion
+    in terms of the two real entries of a twisted trace form, and the
+    instances 9 and 10 were not found stated in the literature searched; they
+    combine the signature law of Bayer-Fluckiger, Lee and Parimala with the
+    criterion that a nondegenerate Hermitian form on C^4 has a Clifford set
+    exactly when its signature is (2, 2). The proofs are explicit: generators
+    with entries in Q(i) for twisted 1 (-1) 1 and transport along a
+    congruence for existence; a vector on which the form would have to be both
+    nonnegative and negative for non-existence; a basis of joint eigenvectors
+    for the scalar commutant. Controls, proved and not compared, show that
+    the hypotheses of statements 2, 3, 4, 6, 7 and 8 cannot be dropped. The
+    README's Scope section states the author's physical reading as an
+    identification of the author's framework; no compared statement is a
+    physical claim.
+  authors:
+    - "Stephanie Alexander"
+  license: "MIT"
+  responsible_maintainers:
+    - "Stephanie Alexander"
+
+classification:
+  # MSC2020: 15A66 (Clifford algebras, spinors), 15A63 (quadratic and bilinear
+  # forms, inner products), 11E39 (bilinear and Hermitian forms), 20G20
+  # (linear algebraic groups over the reals: the torus of the quartic field
+  # inside the unitary groups), 81R25 (spinor and twistor methods applied to
+  # problems in quantum theory: the Dirac matrices and the Dirac adjoint).
+  # arXiv: math.RA, math-ph, math.NT. The classification is the mathematics
+  # of the compared statements; the README's Scope section states the
+  # author's physical reading as an identification, not as a theorem.
+  arxiv: ["math.RA", "math-ph", "math.NT"]
+  msc2020: ["15A66", "15A63", "11E39", "20G20", "81R25"]
+
+sources:
+  - title: "On the definition of spacetimes in noncommutative geometry: Part I"
+    authors:
+      - "Fabien Besnard"
+      - "Nadir Bizi"
+    id: "Journal of Geometry and Physics 123 (2018), 292-309; DOI 10.1016/j.geomphys.2017.09.008; arXiv:1611.07830"
+    type: "paper"
+    location: "Section 2.4 (Krein products on spinor spaces): Lemma 3, Proposition 7, Proposition 8 (arXiv v3, pp. 12-14)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proposition 7: for a representation of the complex Clifford algebra of
+      a real even-dimensional quadratic space on a finite-dimensional complex
+      space there is a nondegenerate Hermitian form for which every vector
+      acts as a self-adjoint operator, and for an irreducible representation
+      it is unique up to a nonzero real factor. Compared statement 7 is that
+      uniqueness in dimension 4 and signature (3, 1), with the nondegeneracy
+      weakened to G != 0 (statement 5 supplies the difference). Lemma 3: a
+      nondegenerate Hermitian form with an operator U such that U^x U = -1 is
+      neutral; for nondegenerate forms its argument is the "only if" half of
+      statements 3 and 4.
+      Proposition 8: the form is neutral when the quadratic form is not
+      positive definite. With Sylvester's law of inertia, Propositions 7 and
+      8 give the criterion behind statement 4: a nondegenerate Hermitian form
+      on C^4 has a Clifford set exactly when its signature is (2, 2). The
+      paper gives the proof of existence and leaves the uniqueness proof to
+      the reader. The Lean proofs do not follow the paper: they are
+      computations with 4 x 4 matrices. Cited passages read in the full text
+      (arXiv v3).
+  - title: "Contributions mathématiques à la théorie des matrices de Dirac"
+    authors:
+      - "Wolfgang Pauli"
+    id: "Annales de l'Institut Henri Poincaré 6 (1936), no. 2, 109-136; Numdam AIHP_1936__6_2_109_0"
+    type: "paper"
+    location: "Lemme 7; equation (10) and the lines after it"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Lemme 7: a 4 x 4 matrix commuting with each of the four Dirac matrices
+      is a multiple of the unit matrix. Pauli's four matrices have squares
+      +1; replacing E 3 by i E 3 passes between his convention and the
+      squares +1, +1, +1, -1 of compared statement 6, and changes neither the
+      anticommutation nor the commutant. Equation (10) and the lines after
+      it: a matrix A with (gamma^mu)^dagger A = A gamma^mu exists, is
+      determined up to a numerical factor by Lemme 7, and can be taken
+      Hermitian; that is the route of the Lean proof of statement 7 (scalar
+      commutant, then reality from the two Hermitian conditions). Read only as
+      text snippets returned by a full-text search of the scanned reprint in
+      Pauli's Collected Scientific Papers (Interscience 1964, vol. 2,
+      753-780): no page image and no continuous page was seen, the statement
+      of Lemme 7 was assembled from overlapping snippets, and its page was
+      not determined.
+  - title: "The locally covariant Dirac field"
+    authors:
+      - "Ko Sanders"
+    id: "Reviews in Mathematical Physics 22 (2010), 381-430; DOI 10.1142/S0129055X10003990; arXiv:0911.1304"
+    type: "paper"
+    location: "Theorem 2.2 (Fundamental Theorem) and Theorem 3.5 (arXiv v2, pp. 3 and 10-11)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 2.2: the Dirac algebra is simple, its irreducible complex
+      representation is unique up to equivalence, and the intertwiner is
+      unique up to a nonzero complex factor (the scalar commutant, for
+      invertible matrices). Theorem 3.5: for an irreducible representation
+      there is a Hermitian matrix A with pi(g_a)^* = A pi(g_a) A^(-1), with A
+      n > 0 for future-pointing timelike n; the proof shows that two such
+      matrices differ by a positive factor (the displayed statement gives the
+      equivalent normal form, L unique up to a sign); this is the Dirac
+      adjoint. Sanders' generators have squares +1, -1, -1, -1.
+      Compared statements 6 and 7 are these facts for squares +1, +1, +1, -1
+      (statement 7 without the positivity condition, so up to a real factor).
+      Statement 5 is the irreducibility applied to the kernel of G, which is
+      stable under every operator self-adjoint for G. Cited passages read in
+      the full text (arXiv v2).
+  - title: "Embeddings of maximal tori in classical groups and explicit Brauer-Manin obstruction"
+    authors:
+      - "Eva Bayer-Fluckiger"
+      - "Ting-Yu Lee"
+      - "Raman Parimala"
+    id: "Journal of the European Mathematical Society 20 (2018), 137-163; DOI 10.4171/JEMS/762; arXiv:1410.5067"
+    type: "paper"
+    location: "Section 1.2 (scaled trace forms), Proposition 1.4.1 and its proof; Section 3.4, Proposition 3.4.2 and its proof (arXiv v2 numbering)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      For an etale algebra with involution (E, sigma) with fixed algebra F,
+      the Hermitian forms b with b(e x, y) = b(x, sigma(e) y) are the scaled
+      trace forms T_a(x, y) = Tr(a x sigma(y)), a in F^x (the proof of
+      Proposition 1.4.1). Compared statements 1 and 2 are the case E = C^4, F
+      = R x R x C, written in coordinates, and without the invertibility of
+      a: twisted g0 g1 g is T_a for a = (g0, g1, g), and statement 1 makes no
+      Hermitian hypothesis. Proposition 3.4.2 and its proof give the
+      signature of T_a over the reals: (rho + r_a, rho + s_a), with rho the
+      number of pairs of factors exchanged by the involution and r_a, s_a the
+      numbers of positive and negative coefficients of a at the other
+      factors. Here rho = 1, so twisted g0 g1 g, with all three entries
+      nonzero, has signature (2, 2) exactly when g0 g1 < 0. The law is in the
+      proof, not in the statement of the proposition. The JEMS print was not
+      opened; cited passages read in the full text (arXiv v2).
+  - title: "Local-global principles for embedding of fields with involution into simple algebras with involution"
+    authors:
+      - "Gopal Prasad"
+      - "Andrei S. Rapinchuk"
+    id: "Commentarii Mathematici Helvetici 85 (2010), 583-645; DOI 10.4171/CMH/206; arXiv:0806.0596"
+    type: "paper"
+    location: "Proposition 7.1 and the first paragraph of its proof"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The symmetric bilinear case of the description used for statements 1
+      and 2: a symmetric bilinear form f on E with f(x v, w) = f(v, sigma(x)
+      w) is b_a(v, w) = Tr(a v sigma(w)) for some a in F. Bayer-Fluckiger,
+      Lee and Parimala cite it for their Proposition 1.4.1. Read (arXiv
+      version, the proposition and its proof).
+  - title: "Clifford algebras and their representations"
+    authors:
+      - "Andrzej Trautman"
+    id: "Encyclopedia of Mathematical Physics (Elsevier 2006), vol. 1, 518-530; DOI 10.1016/B0-12-512666-2/00016-X"
+    type: "book"
+    location: "the section on Hermitian scalar products and multivectors, equation (23) and the paragraph after it (author's posted copy, p. 17)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States, without proof, that in even dimension a Hermitian isomorphism A
+      with (gamma_mu)^dagger = A gamma_mu A^(-1) exists, and that the form A
+      is definite when no basis vector has square -1 and neutral otherwise (a
+      second form A' = A Gamma is definite when no basis vector has square
+      +1); the example given is the familiar 4 x 4 representation of his
+      Cl(3,1), which has three generators of square -1 and one of square +1.
+      Context for statements 3, 4 and 7. Cited passage read in the full text
+      (author's posted copy).
+  - title: "Spinors and canonical hermitian forms"
+    authors:
+      - "P. L. Robinson"
+    id: "Glasgow Mathematical Journal 30 (1988), no. 3, 263-270; DOI 10.1017/S0017089500007345"
+    type: "paper"
+    location: "abstract"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The source Besnard and Bizi name for the existence construction before
+      their Proposition 7 ("essentially in [Rob 88]", "Robinson's transfert
+      principle") and for their Proposition 8 ("Robinson's alternative",
+      "implicit in [Rob 88]"). Its
+      abstract states that the space of spinors of a 2m-dimensional real
+      inner product space carries a canonical Hermitian form determined
+      uniquely up to real multiples. Only the abstract was read; the body was
+      not.
+
+  - title: "mth roots of H-selfadjoint matrices"
+    authors:
+      - "Groenewald"
+      - "Janse van Rensburg"
+      - "Ran"
+      - "Theron"
+      - "van Straaten"
+    id: "arXiv:2007.13396"
+    type: "paper"
+    location: "Section 1.3, Theorem 1.1 (arXiv v1)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Quotes, as well known, the canonical form of a pair (A, H) with H
+      invertible Hermitian and A selfadjoint for H, in which a sign +1 or -1
+      is attached to each block with a real eigenvalue (the sign
+      characteristic), and refers to Gohberg, Lancaster and Rodman,
+      Indefinite Linear Algebra and Applications (Birkhauser 2005), Chapter
+      5. For A = D x with x1 != x2 and z non-real it gives statements 1 and 2
+      for invertible Hermitian G, and the signature rule. Theorem 1.1 was
+      read (arXiv v1); the book was not opened.
+
+status:
+  scope: >-
+    Formalized: eleven compared theorems of the namespace TwistedClifford,
+    torus_comm_iff, isTwisted_iff_exists_twisted, exists_timelike_iff,
+    exists_clifford_iff, clifford_eq_zero_of_det_eq_zero, commutant_scalar,
+    form_unique, torus_clifford_iff, quartic_tick_clifford,
+    not_clifford_untwisted and exists_quartic_roots. The Challenge carries
+    the definitions dvec, D, IsTwisted, twisted, IsSelfAdjointFor, eta and
+    IsCliffordFor byte-identically with TwistedClifford/Defs.lean and imports
+    Mathlib only. Proved in the repository, not compared: the explicit
+    Clifford set canE for twisted 1 (-1) 1 (TwistedClifford.canE_clifford);
+    the forms of statements 3, 4, 7, 8 and 9 with fuller hypotheses
+    (TwistedClifford.exists_timelike_iff_of_ne_zero,
+    TwistedClifford.exists_clifford_iff_of_ne_zero,
+    TwistedClifford.form_unique_of_det_ne_zero,
+    TwistedClifford.torus_clifford_iff_of_det_ne_zero,
+    TwistedClifford.quartic_tick_clifford_of_ne_zero), from which the
+    compared forms are derived (the declarations Solution.lean cites, with
+    names ending _aux, _of_or, _of_g, _of_ne_zero, _at_root); statement 1 for a single x with x1 != x2 and z
+    non-real, so that one generic multiplication already forces the pattern
+    (TwistedClifford.torus_comm_iff_single); the real dimension 4 of the
+    space of Hermitian matrices of statement 2
+    (TwistedClifford.finrank_hermitianCommutant); the product of two distinct
+    real roots of x^4 = x +
+    1 is negative (TwistedClifford.quartic_roots_mul_neg) and the quartic has
+    at most two real roots (TwistedClifford.quartic_at_most_two_real_roots);
+    and controls showing that hypotheses are used
+    (TwistedClifford/Controls.lean): statement 6 fails when any one of the
+    four commutation hypotheses is dropped
+    (TwistedClifford.commutant_scalar_needs_each), statement 4 fails for g =
+    0 (TwistedClifford.exists_clifford_iff_needs_hg), statement 3 fails for
+    g0 = g1 = 0 (TwistedClifford.exists_timelike_iff_needs_a_real_place),
+    statement 7 fails for G = 0 and without either Hermitian hypothesis
+    (TwistedClifford.form_unique_needs_det,
+    TwistedClifford.form_unique_needs_hG,
+    TwistedClifford.form_unique_needs_hG'), and statement 8 fails for G = 0
+    and without the Hermitian hypothesis
+    (TwistedClifford.torus_clifford_iff_needs_hdet,
+    TwistedClifford.torus_clifford_iff_needs_hG). Not formalized: the
+    signature of a twisted trace form as a statement about signatures (the
+    statements are in terms of the sign of g0 g1), and the general theorems
+    of the sources for arbitrary dimension or an arbitrary etale algebra.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude (Fable/Opus-class, 2026)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted proof drafting and error-loop iteration against lake
+        build under the author's direction. Claude found the explicit
+        generators, wrote the Lean proofs of the compared statements, wrote
+        the controls and the forms with weakened hypotheses, and assembled
+        the Challenge and Solution. Every compared declaration was
+        axiom-audited.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statements fixed first. A separate pass tried to delete each
+        hypothesis and recorded a kernel-checked counterexample or a
+        strengthened statement for each.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Author-directed target selection, statement design and framing;
+        acceptance by the author.
+
+fidelity:
+  divergences: >-
+    (a) COORDINATES. The statements are about Matrix (Fin 4) (Fin 4) C. The
+    number field, its embeddings and its trace form do not appear; D x =
+    diagonal (x1, x2, z, conj z) is the image of multiplication by an element
+    of R x R x C, and twisted g0 g1 g is the Gram matrix of the scaled trace
+    form T_a for a = (g0, g1, g) in the coordinates (s1, s2, s3, conj s3).
+    (b) SELF-ADJOINT. IsSelfAdjointFor G E is E^H G = G E, with E^H the
+    conjugate transpose: E is self-adjoint for the sesquilinear form (u, v)
+    -> u^* G v. G is an arbitrary matrix in the definition; the Hermitian
+    hypotheses are stated where they are used (statements 2, 7, 8). (c)
+    CLIFFORD SET. IsCliffordFor G E asks for four matrices indexed by Fin 4,
+    with E i E i = eta i and eta = (+1, +1, +1, -1), pairwise anticommuting,
+    each self-adjoint for G. It is the image of an orthonormal basis of a
+    quadratic space of signature (3, 1) under a representation of its
+    Clifford algebra on C^4 by self-adjoint operators; no Clifford algebra is
+    constructed. For G = 0 self-adjointness is vacuous, so the zero matrix
+    has a Clifford set, which is why statements 7 and 8 assume G != 0 and
+    statement 5 concludes G = 0. (d) THE SIGN CRITERION. Statements 3, 4 and
+    8 are stated with g0 * g1 < 0, not with a signature. In statement 4 the
+    entries g0, g1 may be zero (the form is then degenerate and has no
+    Clifford set); in statement 3, g may be zero. (e) THE QUARTIC. Statement
+    9 takes any two distinct real roots r0, r1 and any complex root z of x^4
+    = x + 1; z is not assumed non-real (z is nonzero because 0 is not a
+    root). Statement 11 shows that two distinct real roots and a non-real
+    root exist.
+  notes: >-
+    The explicit generators for twisted 1 (-1) 1 have entries in Q(i) and are
+    checked by matrix computation in Lean
+    (TwistedClifford.canE_clifford). They were also checked outside Lean in
+    exact arithmetic before the proofs were written.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by the author. The literature check behind the sources
+    above was made in AI-assisted (Claude) sessions under the author's
+    direction and checked by separate claim-audit passes; that is the
+    author's own checking, not a distinct review. BUILD.txt records the exact
+    technical verification performed. No independent human peer review or
+    endorsement is implied.
+
+alignment:
+  namespace: "TwistedClifford"
+  statements:
+    - source: "Bayer-Fluckiger, Lee and Parimala 2018, proof of Proposition 1.4.1, and Prasad and Rapinchuk 2010, first paragraph of the proof of Proposition 7.1, for E = C^4 with fixed algebra F = R x R x C, in coordinates"
+      lean: "TwistedClifford.torus_comm_iff"
+      module: "Solution"
+      status: "proved"
+      note: "The matrices G with (D x)^H G = G (D x) for every x are those vanishing off (0,0), (1,1), (2,3), (3,2). No Hermitian hypothesis."
+    - source: "Bayer-Fluckiger, Lee and Parimala 2018, Section 1.2 and Proposition 1.4.1: the compatible Hermitian forms are the scaled trace forms"
+      lean: "TwistedClifford.isTwisted_iff_exists_twisted"
+      module: "Solution"
+      status: "proved"
+      note: "For Hermitian G the support pattern holds exactly when G = twisted g0 g1 g for real g0, g1 and complex g; a = (g0, g1, g) need not be invertible."
+    - source: "Besnard and Bizi 2018, Lemma 3 (the 'only if' half, for nondegenerate forms); the 'if' half, the degenerate cases and the form in terms of g0, g1 are this work's"
+      lean: "TwistedClifford.exists_timelike_iff"
+      module: "Solution"
+      status: "proved"
+      note: "If g0 or g1 is nonzero, a self-adjoint E with E^2 = -1 exists for twisted g0 g1 g exactly when g0 g1 < 0."
+    - source: "Besnard and Bizi 2018, Propositions 7 and 8, combined with Bayer-Fluckiger, Lee and Parimala 2018, Proposition 3.4.2 and its proof; the combined statement was not found in print"
+      lean: "TwistedClifford.exists_clifford_iff"
+      module: "Solution"
+      status: "proved"
+      note: "If g is nonzero, twisted g0 g1 g has a Clifford set exactly when g0 g1 < 0."
+    - source: "irreducibility of the four Dirac matrices on C^4 (Sanders 2010, Theorem 2.2), applied to the kernel of G"
+      lean: "TwistedClifford.clifford_eq_zero_of_det_eq_zero"
+      module: "Solution"
+      status: "proved"
+      note: "A matrix G with a Clifford set and determinant 0 is 0. No Hermitian hypothesis."
+    - source: "Pauli 1936, Lemme 7"
+      lean: "TwistedClifford.commutant_scalar"
+      module: "Solution"
+      status: "proved"
+      note: "Squares +1, +1, +1, -1 in place of Pauli's +1, +1, +1, +1. No form is involved."
+    - source: "Besnard and Bizi 2018, Proposition 7 (uniqueness); Pauli 1936, equation (10) and the lines after it"
+      lean: "TwistedClifford.form_unique"
+      module: "Solution"
+      status: "proved"
+      note: "G and G' Hermitian, G nonzero; the conclusion is G' = c G with c real."
+    - source: "this work: statements 1, 2, 4 and 5 joined; not found in print"
+      lean: "TwistedClifford.torus_clifford_iff"
+      module: "Solution"
+      status: "proved"
+      note: "For nonzero Hermitian G: torus-compatible with a Clifford set exactly when G = twisted g0 g1 g with g nonzero and g0 g1 < 0."
+    - source: "this work: the instance of statement 4 at the roots of x^4 = x + 1"
+      lean: "TwistedClifford.quartic_tick_clifford"
+      module: "Solution"
+      status: "proved"
+      note: "For two distinct real roots r0, r1 and any complex root z of x^4 = x + 1, twisted r0 r1 z has a Clifford set: two distinct real roots have a negative product and a root is nonzero. z is not assumed non-real."
+    - source: "this work: the instance g0 = g1 = g = 1 of statement 4"
+      lean: "TwistedClifford.not_clifford_untwisted"
+      module: "Solution"
+      status: "proved"
+      note: "twisted 1 1 1 is the Gram matrix of the untwisted Hermitian trace form, of signature (3, 1)."
+    - source: "this work: non-vacuity of the hypotheses of statement 9"
+      lean: "TwistedClifford.exists_quartic_roots"
+      module: "Solution"
+      status: "proved"
+      note: "x^4 = x + 1 has two distinct real roots and a complex root with nonzero imaginary part."
+
+related_formalizations:
+  - id: "https://github.com/Arthur742Ramos/SpinorLean/tree/5c890f3466da7433a133eb45c5372a55fbdab1da"
+    relationship: "independent"
+    note: >-
+      Palomar entry PALOMAR-2026-08-27-000017, at its registered commit: spinor
+      modules of Clifford algebras over Mathlib, by exterior models and matrix
+      models. Every file of that commit was searched on 2026-12-22 for
+      Hermitian, sesquilinear, Krein, inner product, self-adjoint and
+      conjTranspose: no occurrence. It has a bilinear pairing on the exterior
+      model (topExteriorPairing, Spinor/ExteriorModel.lean). No code is shared.
+      The present entry does not use Mathlib's CliffordAlgebra and works with
+      explicit 4 x 4 matrices.
+  - id: "https://github.com/leanprover-community/physlib/tree/326d2d7e62ab0923b55bc39e9ccebe1d0cf3c767"
+    relationship: "independent"
+    note: >-
+      Physlib (formerly PhysLean), head of the default branch on 2026-12-22.
+      Physlib/Relativity/CliffordAlgebra.lean defines the Dirac matrices as
+      4 x 4 complex matrices with squares +1, -1, -1, -1 and proves their
+      anticommutation (gamma_anticomm), the linear independence over R of
+      their sixteen ordered products, and the isomorphism of the real algebra
+      they generate with Mathlib's CliffordAlgebra.
+      PhyslibAlpha/Particles/QED/GammaMatrices.lean proves (gamma^mu)^H =
+      gamma^0 gamma^mu gamma^0 for its chiral matrices
+      (gammaMatrix_conjTranspose), which is the existence of the form for one
+      representation; PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean
+      proves that 4 is the least size. A search of its .lean files by terms
+      found no scalar-commutant statement, no uniqueness of the Hermitian
+      form and no fundamental theorem. No code is shared.
+
+acknowledgements: >-
+  Built on Mathlib and the Lean 4 toolchain. The development used Anthropic
+  Claude in Claude Code under the author's direction.

@@ -1,0 +1,93 @@
+BUILD RECORD - twisted-trace-clifford
+
+Toolchain: leanprover/lean4:v4.35.0-rc2; Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 (lake-manifest.json).
+Machine: macOS, Apple silicon. Date: 2026-12-23 00:14 UTC. All commands run with PATH=/usr/bin:$PATH.
+.lake/packages is a symlink to another local checkout holding the built Mathlib at this pin; it is not part of the repository.
+
+lake build (targets TwistedClifford, Challenge, Solution), exit 0, last lines:
+  ⚠ [8940/8943] Replayed Challenge
+  warning: Challenge.lean:132:8: declaration uses `sorry`
+  warning: Challenge.lean:138:8: declaration uses `sorry`
+  warning: Challenge.lean:144:8: declaration uses `sorry`
+  warning: Challenge.lean:150:8: declaration uses `sorry`
+  warning: Challenge.lean:156:8: declaration uses `sorry`
+  warning: Challenge.lean:163:8: declaration uses `sorry`
+  warning: Challenge.lean:171:8: declaration uses `sorry`
+  warning: Challenge.lean:179:8: declaration uses `sorry`
+  warning: Challenge.lean:187:8: declaration uses `sorry`
+  warning: Challenge.lean:192:8: declaration uses `sorry`
+  warning: Challenge.lean:197:8: declaration uses `sorry`
+  Build completed successfully (8943 jobs).
+  The 11 warnings are the sorry placeholders of Challenge.lean (11 compared theorems).
+  Other warning or error lines in the build output: 0
+
+lake env lean Axioms.lean, exit 0, 154 lines (the eleven compared statements first, then the library theorems):
+  'TwistedClifford.torus_comm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.isTwisted_iff_exists_twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.exists_timelike_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.exists_clifford_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.clifford_eq_zero_of_det_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.commutant_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.form_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.torus_clifford_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.quartic_tick_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.not_clifford_untwisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.exists_quartic_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+  Count by axiom set over all 154 lines:
+   152 [propext, Classical.choice, Quot.sound]
+     1 [propext]
+     1 does not depend on any axioms
+    'TwistedClifford.assoc_anti' depends on axioms: [propext]
+    'TwistedClifford.comm_mul' does not depend on any axioms
+
+scripts/check_defs.sh, exit 0:
+  DEFS IDENTICAL sha256=aed369a6c10cb2f77d2535ef9db49a74e9d2be73f702dba47f671fef718912c0
+
+Comparator, run locally and not the registry's run (lake comparator --inadvisably-no-sandbox,
+the eleven names of comparator.json, permitted axioms propext, Quot.sound, Classical.choice), exit 0:
+  WARNING: Sandbox disabled, this run is not trustworthy.
+  Resolving dependencies
+  Building Challenge
+  Build completed successfully (8932 jobs).
+  Building Solution
+  Build completed successfully (8940 jobs).
+  Running Lean default kernel on solution
+  Lean default kernel accepts the solution
+  Your solution is okay!
+  real 113.75
+
+grep -nw -E 'sorry|axiom|native_decide|unsafe|sorryAx|implemented_by|extern|admit' Solution.lean Axioms.lean TwistedClifford/*.lean:
+  no match (grep exit 1). The same word 'sorry' occurs on 11 lines of Challenge.lean, the placeholders.
+
+Statement texts: the theorem statements of Challenge.lean and Solution.lean, proofs removed and whitespace
+normalized (count in Challenge, count in Solution, result):
+  11 11 IDENTICAL
+
+Module headers: files not beginning with 'module': (none if empty).
+Line counts: Challenge.lean 202; largest Lean file TwistedClifford/Controls.lean 844.
+
+sha256 of the files of the repository (this file excepted):
+  814238c83e0d7dd4e4a69e8085cdbece1442b4ace00a2d56cfeb2a25831af323  .github/workflows/palomar-preflight.yml
+  b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e  .gitignore
+  84af2f2819b935d4a292f6b903018a01670750bd2cb09909fb59650ed6b1f9df  Axioms.lean
+  7ceb1ae90538afdd3fa81760eb88798245e23695b5fddaf194b22d5c77f6dd43  Challenge.lean
+  d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb  LICENSE
+  9674a5e68951c6ddfa03b6fe6eedfaecdec37ad5a123493a784241937c6db043  README.md
+  f3a1a2082f7b19d77178675577fbe870f76171c1681262a17e855062ee411bec  Solution.lean
+  3aacc6ed5a3f77c58a2eb5666766a9889d54ed94484ff996d143f3ffa978c601  TwistedClifford/Controls.lean
+  17e06a6758f8bd3340f2420dd1b54a31ed09d3509a25e52a3836751ae593b21b  TwistedClifford/Defs.lean
+  e653ec7fde6e83da805bdb8e2adfbd6b2dd2e9666eb06033aeb087b6f5043e40  TwistedClifford/Existence.lean
+  47b11614e8e3b3389fbda7e7978e990ae4bae195068a3e8d7cf49aed35ee4027  TwistedClifford/Main.lean
+  79165afa0453c458d940c2c6f7f22d693c1b6e6dd86dff6c00dec5daa3221eec  TwistedClifford/NonExistence.lean
+  8d2c77811175bb9c996ad7223fac9bcdcef5df4a03da9e1f3d715730a518d2ca  TwistedClifford/Quartic.lean
+  1f438042e27c793b9a84156818ca05acfc7ee53524e97dfbcfd689c6258f6036  TwistedClifford/Torus.lean
+  deb2d0568fccae742df20b1bc9da578b9347deeed0f025038beaa083e550a456  TwistedClifford/Unique.lean
+  17348ae49d25834a5b14e65b009191bf5a8d870cce275ef8b2f0064178ad8f7b  comparator.json
+  dfb83db961fc550839efcae78e13979ca63734a6e18e25d57e6ac40dd1a981cd  formalization.yaml
+  c994883241b8ca945e1f0021a1485f0f9818363cbc11f2e0a2e5dfeec895ef9f  lake-manifest.json
+  e9398def083baa2990ef2b8daf3a3ca077bf8ec3b02a9ec261fc44223bdd9474  lakefile.toml
+  8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain
+  9c5544bdcfe63b3ec23f3f144c62d8c9e4272370c2bcd870bce2aa246b1b8d89  scripts/check_defs.sh
+
+Not run here: the registry's own Comparator run in its sandbox, its replay and its rendering step; the
+preflight workflow (.github/workflows/palomar-preflight.yml), which needs the public repository.

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TwistedClifford.torus_comm_iff",
+    "TwistedClifford.isTwisted_iff_exists_twisted",
+    "TwistedClifford.exists_timelike_iff",
+    "TwistedClifford.exists_clifford_iff",
+    "TwistedClifford.clifford_eq_zero_of_det_eq_zero",
+    "TwistedClifford.commutant_scalar",
+    "TwistedClifford.form_unique",
+    "TwistedClifford.torus_clifford_iff",
+    "TwistedClifford.quartic_tick_clifford",
+    "TwistedClifford.not_clifford_untwisted",
+    "TwistedClifford.exists_quartic_roots"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
