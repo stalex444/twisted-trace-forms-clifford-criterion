@@ -89,13 +89,16 @@ normalized (count in Challenge, count in Solution, result):
 Module headers: files not beginning with 'module': (none if empty).
 Line counts: Challenge.lean 508; largest Lean file TwistedClifford/ControlsExt.lean 1482.
 
+Documentation update after the recorded build (2026-12-24). The README and metadata
+checksums below reflect the editorial changes. All Lean files and build inputs are unchanged.
+
 sha256 of the files of the repository (this file excepted):
   2ca33c048cb3c737643c1e8843833d55ea84fc32a6418a700b019d11d5abf435  .github/workflows/palomar-preflight.yml
   b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e  .gitignore
   97c39209e349b29a2feaae510dab18834efc97db1fd6bc51ba185666735f804f  Axioms.lean
   041f9c851bfaedbf149429f68f736d264a2f2e14095cc8f78764b9545ae0c7f4  Challenge.lean
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb  LICENSE
-  670adf7ac70bb0e2a0a9209573b9b2c93eebf165ef2186aa8f3b55a0a77e5077  README.md
+  eb4e4774fa8a563cc3ffeab88037fa0f4586baf5218317375f4b24f9b1cc109b  README.md
   6dd5e23d883393073cb944ee0e257e113c436e8c2e023a4a8a225119d7bad3ca  Solution.lean
   675e7adb244786060bc2ecaacab8231d49bde80ef91899b70ee82351f2699586  TwistedClifford/Basis.lean
   a77660438e92f92a3633f42705e8cd9bcd967b31c6a7c15ff0fb39d0874533cc  TwistedClifford/CliffordMap.lean
@@ -114,7 +117,7 @@ sha256 of the files of the repository (this file excepted):
   c7ffdc080ac5ac639a4b17760925ba219c3bc21f8edcb37cddbe342c4fa2f79e  TwistedClifford/Unique.lean
   b2d07340685a29f62bd9fe888c0d59d067f5663d2fdc60fc493a4af33e777eb6  TwistedClifford/UnitaryAlgebra.lean
   451651298e30d3a589e3e668981c440fbb072a02aea0262042596621d87584f9  comparator.json
-  5bc1a11dcef5298e2f080b9253cc703c889dc417c4b69e17685dc62153de80d6  formalization.yaml
+  a32dcfa867c5b249c0fc44fd8e2dd0429e87af7db888c1ccd3ce447fa88ab09e  formalization.yaml
   c994883241b8ca945e1f0021a1485f0f9818363cbc11f2e0a2e5dfeec895ef9f  lake-manifest.json
   e9398def083baa2990ef2b8daf3a3ca077bf8ec3b02a9ec261fc44223bdd9474  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain

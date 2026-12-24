@@ -1,5 +1,21 @@
 # Clifford sets for the twisted trace forms on ℂ⁴
 
+**Which multiplication operators can be built from a Clifford family?** In the matrix model
+of ℝ × ℝ × ℂ, statements 25–29 and 31 give a restriction and show when it is attained.
+For researchers studying spin representations and Cartan subalgebras of su(2, 2), the point
+is that the multiplication operators are fixed in advance. A change of basis that simplifies
+the Clifford generators need not preserve those operators.
+
+Write D(x₁, x₂, z) = diag(x₁, x₂, z, conj z). Let B range over the real span of the six
+pairwise products of an ordered Clifford family of signature (3, 1), and let ω be its
+fourfold product. For **every** such family, i·D(x) can belong to this span only on the
+line x = (t, t, −t). In the direction i·D(0, 0, i), any decomposition B + δ·iω with real δ
+forces δ = ±½ and B² = ¼·1. For a twisted form with nonzero complex entry, an aligned
+family realizing both directions exists exactly when the two real entries have opposite
+signs. Both coefficients occur across families, including for the quartic example.
+The classification of the forms alone does not specify how the fixed operators sit in
+the Clifford basis. Section 3 compares this result with the literature.
+
 A quartic number field K with two real places and one complex place embeds into ℂ⁴ by a ↦ (σ₁a,
 σ₂a, σ₃a, conj σ₃a). Multiplication by a field element is then a diagonal matrix, and the Hermitian
 forms compatible with these multiplications are the twisted trace forms Tr(a · x · σ(y)), a ∈ K ⊗ ℝ
@@ -308,8 +324,11 @@ identities involve only a diagonal entry d of D(x) and the corresponding diagona
 eliminating the latter gives (d² − (δ² − α))² = −(2δd − β)² (`extB_diag`). At the two real places d
 is real, so a square that is ≥ 0 equals a square that is ≤ 0 and both vanish: α = δ² − x₁², β =
 2δx₁ and x₂² = x₁². The six and ω have trace 0, so the trace of the hypothesis gives x₁ + x₂ + 2 Re
-z = 0. At the complex place the identity becomes (z − x₁)²((z + x₁)² + 4δ²) = 0: either z = x₁, and
-then x = 0 and δ = 0, or Re z = −x₁, Im z = ±2δ and x₂ = x₁ (`extB_dilation_core`). Statement 26 is
+z = 0. At the complex place the identity becomes (z − x₁)²((z + x₁)² + 4δ²) = 0.
+If z = x₁, the trace gives x₂ = −3x₁, so x₂² = x₁² forces x = 0. Now B = −δ·iω,
+hence Bω = δ·i·1. Since Bω lies in the six, its trace vanishes, forcing δ = 0
+(`extB_delta_zero`). Otherwise Re z = −x₁, Im z = ±2δ and x₂ = x₁
+(`extB_dilation_core`). Statement 26 is
 the case δ = 0 and statement 27 the case x = (0, 0, iv). Only the relations of a Clifford family
 are used, and the signs of the squares matter: for four anticommuting matrices with squares +1 the
 conclusion of statement 26 fails (`torus_lorentz_needs_signature`).
