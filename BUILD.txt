@@ -1,27 +1,28 @@
 BUILD RECORD - twisted-trace-forms-clifford-criterion
 
 Toolchain: leanprover/lean4:v4.35.0-rc2; Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 (lake-manifest.json).
-Machine: macOS, Apple silicon. Date: 2026-12-24 00:21 UTC. All commands run with PATH=/usr/bin:$PATH.
+Machine: macOS, Apple silicon. Date: 2026-12-24 14:31 UTC. All commands run with PATH=/usr/bin:$PATH.
 .lake/packages is a symlink to another local checkout holding the built Mathlib at this pin; it is not part of the repository.
 
 lake build (targets TwistedClifford, Challenge, Solution), exit 0, last lines:
-  ⚠ [8940/8943] Replayed Challenge
-  warning: Challenge.lean:132:8: declaration uses `sorry`
-  warning: Challenge.lean:138:8: declaration uses `sorry`
-  warning: Challenge.lean:144:8: declaration uses `sorry`
-  warning: Challenge.lean:150:8: declaration uses `sorry`
-  warning: Challenge.lean:156:8: declaration uses `sorry`
-  warning: Challenge.lean:163:8: declaration uses `sorry`
-  warning: Challenge.lean:171:8: declaration uses `sorry`
-  warning: Challenge.lean:179:8: declaration uses `sorry`
-  warning: Challenge.lean:187:8: declaration uses `sorry`
-  warning: Challenge.lean:192:8: declaration uses `sorry`
-  warning: Challenge.lean:197:8: declaration uses `sorry`
-  Build completed successfully (8943 jobs).
-  The 11 warnings are the sorry placeholders of Challenge.lean (11 compared theorems).
+  warning: Challenge.lean:389:8: declaration uses `sorry`
+  warning: Challenge.lean:396:8: declaration uses `sorry`
+  warning: Challenge.lean:405:8: declaration uses `sorry`
+  warning: Challenge.lean:412:8: declaration uses `sorry`
+  warning: Challenge.lean:421:8: declaration uses `sorry`
+  warning: Challenge.lean:431:8: declaration uses `sorry`
+  warning: Challenge.lean:442:8: declaration uses `sorry`
+  warning: Challenge.lean:452:8: declaration uses `sorry`
+  warning: Challenge.lean:459:8: declaration uses `sorry`
+  warning: Challenge.lean:468:8: declaration uses `sorry`
+  warning: Challenge.lean:477:8: declaration uses `sorry`
+  warning: Challenge.lean:488:8: declaration uses `sorry`
+  warning: Challenge.lean:500:8: declaration uses `sorry`
+  Build completed successfully (8951 jobs).
+  The 31 warnings are the sorry placeholders of Challenge.lean (31 compared theorems).
   Other warning or error lines in the build output: 0
 
-lake env lean Axioms.lean, exit 0, 154 lines (the eleven compared statements first, then the library theorems):
+lake env lean Axioms.lean, exit 0, 481 lines (the 31 compared statements first, then the library theorems):
   'TwistedClifford.torus_comm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
   'TwistedClifford.isTwisted_iff_exists_twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
   'TwistedClifford.exists_timelike_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -33,57 +34,87 @@ lake env lean Axioms.lean, exit 0, 154 lines (the eleven compared statements fir
   'TwistedClifford.quartic_tick_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
   'TwistedClifford.not_clifford_untwisted' depends on axioms: [propext, Classical.choice, Quot.sound]
   'TwistedClifford.exists_quartic_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
-  Count by axiom set over all 154 lines:
-   152 [propext, Classical.choice, Quot.sound]
-     1 [propext]
-     1 does not depend on any axioms
+  'TwistedClifford.cprod_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.trace_cprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.skew_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.skew_trace_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.lorentz_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.lorentz_action_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.ten_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.clifford_conj_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.clifford_not_conj_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.unitary_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.skew_inter_iff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.selfAdjoint_inter_iff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.torus_lorentz_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.torus_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.time_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.exists_aligned_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.exists_aligned_both_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.exists_clifford_map_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedClifford.quartic_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+  Count by axiom set over all 481 lines:
+   477 [propext, Classical.choice, Quot.sound]
+     2 [propext]
+     2 does not depend on any axioms
     'TwistedClifford.assoc_anti' depends on axioms: [propext]
     'TwistedClifford.comm_mul' does not depend on any axioms
+    'TwistedClifford.fin4_cases' depends on axioms: [propext]
+    'TwistedClifford.extC_not_existsUnique' does not depend on any axioms
 
 scripts/check_defs.sh, exit 0:
-  DEFS IDENTICAL sha256=aed369a6c10cb2f77d2535ef9db49a74e9d2be73f702dba47f671fef718912c0
+  DEFS IDENTICAL sha256=c4014627b6c7ee4477965524eff697e511548022309952413d6afa2d42ae8ac4
 
 Comparator, run locally and not the registry's run (lake comparator --inadvisably-no-sandbox,
-the eleven names of comparator.json, permitted axioms propext, Quot.sound, Classical.choice), exit 0:
+the 31 names of comparator.json, permitted axioms propext, Quot.sound, Classical.choice), exit 0:
   WARNING: Sandbox disabled, this run is not trustworthy.
   Resolving dependencies
   Building Challenge
   Build completed successfully (8932 jobs).
   Building Solution
-  Build completed successfully (8940 jobs).
+  Build completed successfully (8948 jobs).
   Running Lean default kernel on solution
   Lean default kernel accepts the solution
   Your solution is okay!
-  real 81.30
+  real 87.90
 
 grep -nw -E 'sorry|axiom|native_decide|unsafe|sorryAx|implemented_by|extern|admit' Solution.lean Axioms.lean TwistedClifford/*.lean:
-  no match (grep exit 1). The same word 'sorry' occurs on 11 lines of Challenge.lean, the placeholders.
+  no match (grep exit 1). The same word 'sorry' occurs on 31 lines of Challenge.lean, the placeholders.
 
 Statement texts: the theorem statements of Challenge.lean and Solution.lean, proofs removed and whitespace
 normalized (count in Challenge, count in Solution, result):
-  11 11 IDENTICAL
+  31 31 IDENTICAL
 
 Module headers: files not beginning with 'module': (none if empty).
-Line counts: Challenge.lean 202; largest Lean file TwistedClifford/Controls.lean 849.
+Line counts: Challenge.lean 508; largest Lean file TwistedClifford/ControlsExt.lean 1482.
 
 sha256 of the files of the repository (this file excepted):
   2ca33c048cb3c737643c1e8843833d55ea84fc32a6418a700b019d11d5abf435  .github/workflows/palomar-preflight.yml
   b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e  .gitignore
-  84af2f2819b935d4a292f6b903018a01670750bd2cb09909fb59650ed6b1f9df  Axioms.lean
-  33cf2f72374d5da17991e13b8678aae23cf2ddfaff1f705faf180fbd56827480  Challenge.lean
+  97c39209e349b29a2feaae510dab18834efc97db1fd6bc51ba185666735f804f  Axioms.lean
+  041f9c851bfaedbf149429f68f736d264a2f2e14095cc8f78764b9545ae0c7f4  Challenge.lean
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb  LICENSE
-  8cc843fb5e3b6f49a790fe205a3a817eba242a8c2cabdf2bb702c678a708350e  README.md
-  81c90376f7d2093cba9a2c9c73e4378c12f402ee0a213bdd21e003c837d33287  Solution.lean
+  670adf7ac70bb0e2a0a9209573b9b2c93eebf165ef2186aa8f3b55a0a77e5077  README.md
+  6dd5e23d883393073cb944ee0e257e113c436e8c2e023a4a8a225119d7bad3ca  Solution.lean
+  675e7adb244786060bc2ecaacab8231d49bde80ef91899b70ee82351f2699586  TwistedClifford/Basis.lean
+  a77660438e92f92a3633f42705e8cd9bcd967b31c6a7c15ff0fb39d0874533cc  TwistedClifford/CliffordMap.lean
+  9e808f2d28385081e268a7ab2f5d94efa76a543a296a88291c545c620cbf05d0  TwistedClifford/Conjugacy.lean
   c50766d4bf9a8c3104cb3f877d544586e27002fb1951a497b5dab44f1307abbc  TwistedClifford/Controls.lean
-  17e06a6758f8bd3340f2420dd1b54a31ed09d3509a25e52a3836751ae593b21b  TwistedClifford/Defs.lean
+  2ed8cab856d844c8216a6840cb43e2d2275512053581f08a50961e5c2d8e022a  TwistedClifford/ControlsExt.lean
+  c0b3e75ada4827a0878436fb9e26046a632b75390955a46dd787e9ba6520a2a5  TwistedClifford/Defs.lean
   e653ec7fde6e83da805bdb8e2adfbd6b2dd2e9666eb06033aeb087b6f5043e40  TwistedClifford/Existence.lean
+  9f94a3c7d18739a000062b7a9768981741142a88513adb3d89bc6f17e52b16c4  TwistedClifford/Extension.lean
+  d34b3357397a077d501ac2b4e11354102a1c20ddbf28365941e636bd074be679  TwistedClifford/FormsMeet.lean
   527a56b2f17d32641a178be8b47256055bdc2d472f639e3345ec3d551db6a4ec  TwistedClifford/Main.lean
   79165afa0453c458d940c2c6f7f22d693c1b6e6dd86dff6c00dec5daa3221eec  TwistedClifford/NonExistence.lean
   8d2c77811175bb9c996ad7223fac9bcdcef5df4a03da9e1f3d715730a518d2ca  TwistedClifford/Quartic.lean
   de5cc26a154d6fa5a04db5379ff67cebf24e6c50cde7ef6c5d29037b6a0463fa  TwistedClifford/Torus.lean
+  085cc6cd9ec7942d10cc210f9d613aa558363db94a93624a3ea895c8f9e5a5b2  TwistedClifford/TorusLorentz.lean
   c7ffdc080ac5ac639a4b17760925ba219c3bc21f8edcb37cddbe342c4fa2f79e  TwistedClifford/Unique.lean
-  17348ae49d25834a5b14e65b009191bf5a8d870cce275ef8b2f0064178ad8f7b  comparator.json
-  37b033f91327ef4af97786a31e929fad0910a34ca9de8ece9e422cc592f10910  formalization.yaml
+  b2d07340685a29f62bd9fe888c0d59d067f5663d2fdc60fc493a4af33e777eb6  TwistedClifford/UnitaryAlgebra.lean
+  451651298e30d3a589e3e668981c440fbb072a02aea0262042596621d87584f9  comparator.json
+  5bc1a11dcef5298e2f080b9253cc703c889dc417c4b69e17685dc62153de80d6  formalization.yaml
   c994883241b8ca945e1f0021a1485f0f9818363cbc11f2e0a2e5dfeec895ef9f  lake-manifest.json
   e9398def083baa2990ef2b8daf3a3ca077bf8ec3b02a9ec261fc44223bdd9474  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain

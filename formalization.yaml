@@ -1,58 +1,128 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
-# Review status: self-assessed by the author. New entry. Lean 4.35.0-rc2 / Mathlib 065356127b1d.
+# Review status: self-assessed by the author. Revised entry: statements 12 to 31
+# added to the eleven of the earlier version. Lean 4.35.0-rc2 / Mathlib 065356127b1d.
 
 project:
-  name: "Clifford sets for the twisted trace forms on C^4: when the complex entry is nonzero, one exists exactly when the two real entries have opposite signs, it fixes the form up to a real scale, and the quartic x^4 = x + 1 is an instance"
+  name: "Clifford sets for the twisted trace forms on C^4: the sign criterion, the unitary Lie algebra in the Clifford basis, the two classes under the form's unitary group, and the multiplication torus against the six products of two and the fourfold product, with x^4 = x + 1 as an instance"
   description: >-
-    Eleven compared statements about 4 x 4 complex matrices. A quartic number
-    field with two real places and one complex place embeds into C^4 by a ->
-    (s1 a, s2 a, s3 a, conj (s3 a)), and multiplication by a field element is
-    then the diagonal matrix D x = diag(x1, x2, z, conj z), x = (x1, x2, z) in
-    R x R x C; no number field appears in the statements. A matrix E is
-    self-adjoint for G when E^H G = G E. A Clifford set for G is four matrices,
-    each self-adjoint for G, pairwise anticommuting, with squares +1, +1, +1,
-    -1. The twisted trace form twisted g0 g1 g, for real g0, g1 and complex g,
-    is the Hermitian block-diagonal matrix with blocks diag(g0, g1) and [[0,
-    g], [conj g, 0]]. (1) A matrix
-    G has (D x)^H G = G (D x) for every x exactly when it vanishes off the
-    entries (0,0), (1,1), (2,3), (3,2); (2) the Hermitian ones are exactly the
-    twisted trace forms. (3) If g0 or g1 is nonzero, a matrix E self-adjoint
-    for twisted g0 g1 g with E^2 = -1 exists exactly when g0 g1 < 0. (4) If g
-    is nonzero, twisted g0 g1 g has a Clifford set exactly when g0 g1 < 0. (5)
-    A matrix G with a Clifford set and determinant 0 is 0. (6) A matrix
-    commuting with four pairwise anticommuting 4 x 4 complex matrices with
-    squares +1, +1, +1, -1 is a scalar matrix. (7) If E is a Clifford set for
-    a nonzero Hermitian G, every Hermitian G' for which each E i is
-    self-adjoint is a real multiple of G. (8) A nonzero Hermitian G satisfies
-    the condition of (1) and has a Clifford set exactly when G = twisted g0
-    g1 g with g nonzero and g0 g1 < 0. (9) For two distinct real roots r0,
-    r1 of x^4 = x + 1 and any complex root z, twisted r0 r1 z has a Clifford
-    set. (10) twisted 1 1 1 has no Clifford set. (11) Non-vacuity of (9): x^4
-    = x + 1 has two distinct real roots and a non-real complex root. The entry
-    is source-based. Statement 6 is Pauli's lemma on the Dirac matrices (1936);
-    statement 7 is the uniqueness, up to a real factor, of the Hermitian form
-    for which the generators are self-adjoint (Besnard and Bizi 2018,
-    Proposition 7; Sanders 2010, Theorem 3.5 and its proof, with squares
-    +1, -1, -1, -1); statements 1 and 2 are the case E = C^4, with fixed
-    algebra R x R x C, of the description of the Hermitian forms compatible
-    with an etale algebra with involution as scaled trace forms
-    (Bayer-Fluckiger, Lee and Parimala 2018).
-    All are proved here independently, in coordinates, without the Clifford
-    algebra library of Mathlib. Statements 4 and 8, which state the criterion
-    in terms of the two real entries of a twisted trace form, and the
-    instances 9 and 10 were not found stated in the literature searched; they
-    combine the signature law of Bayer-Fluckiger, Lee and Parimala with the
-    criterion that a nondegenerate Hermitian form on C^4 has a Clifford set
-    exactly when its signature is (2, 2). The proofs are explicit: generators
-    with entries in Q(i) for twisted 1 (-1) 1 and transport along a
-    congruence for existence; a vector on which the form would have to be both
-    nonnegative and negative for non-existence; a basis of joint eigenvectors
-    for the scalar commutant. Controls, proved and not compared, show that
-    the hypotheses of statements 2, 3, 4, 6, 7 and 8 cannot be dropped. The
-    README's Scope section states the author's physical reading as an
-    identification of the author's framework; no compared statement is a
-    physical claim.
+    Thirty-one compared statements about 4 x 4 complex matrices. A quartic
+    number field with two real places and one complex place embeds into C^4 by
+    a -> (s1 a, s2 a, s3 a, conj (s3 a)), and multiplication by a field element
+    is then the diagonal matrix D x = diag(x1, x2, z, conj z), x = (x1, x2, z)
+    in R x R x C (the torus); no number field appears in the statements. A
+    matrix E is self-adjoint for G when E^H G = G E, and X is skew for G when
+    X^H G + G X = 0. A Clifford set for G is four matrices, each self-adjoint
+    for G, pairwise anticommuting, with squares +1, +1, +1, -1; a Clifford
+    family is four matrices with these relations, and no form. The twisted
+    trace form twisted g0 g1 g, for real g0, g1 and complex g, is the Hermitian
+    block-diagonal matrix with blocks diag(g0, g1) and [[0, g], [conj g, 0]].
+    For a Clifford family E, "the six" is the real span of the six products E i
+    E j, i < j, and omega = E0 E1 E2 E3 is the fourfold product; omega^2 = -1,
+    and omega commutes with the six. THE CRITERION. (1) A matrix G has (D x)^H
+    G = G (D x) for every x exactly when it vanishes off the entries (0,0),
+    (1,1), (2,3), (3,2); (2) the Hermitian ones are exactly the twisted trace
+    forms. (3) If g0 or g1 is nonzero, a matrix E self-adjoint for twisted g0
+    g1 g with E^2 = -1 exists exactly when g0 g1 < 0. (4) If g is nonzero,
+    twisted g0 g1 g has a Clifford set exactly when g0 g1 < 0. (5) A matrix G
+    with a Clifford set and determinant 0 is 0. (6) A matrix commuting with
+    four pairwise anticommuting 4 x 4 complex matrices with squares +1, +1, +1,
+    -1 is a scalar matrix. (7) If E is a Clifford set for a nonzero Hermitian
+    G, every Hermitian G' for which each E i is self-adjoint is a real multiple
+    of G. (8) A nonzero Hermitian G satisfies the condition of (1) and has a
+    Clifford set exactly when G = twisted g0 g1 g with g nonzero and g0 g1 < 0.
+    (9) For two distinct real roots r0, r1 of x^4 = x + 1 and any complex root
+    z, twisted r0 r1 z has a Clifford set. (10) twisted 1 1 1 has no Clifford
+    set. (11) Non-vacuity of (9): x^4 = x + 1 has two distinct real roots and a
+    non-real complex root. THE UNITARY LIE ALGEBRA IN THE CLIFFORD BASIS. (12)
+    For a Clifford family the sixteen ordered products of the members are a
+    basis of the 4 x 4 complex matrices; (13) those other than the identity
+    have trace 0; (14) two Clifford families are conjugate (Pauli's theorem).
+    (15) If E is a Clifford set for a nonzero G, a matrix is skew for G exactly
+    when it is a real combination of the six products of two members, the four
+    products of three, and i times the identity, the four members and omega;
+    (16) the skew matrices of trace 0 are the real span of the fifteen, 6 + 4 +
+    4 + 1. (17) The commutator with an element B of the six maps the span of
+    the members to itself by exactly one real matrix A with A^T eta + eta A =
+    0, eta = diag(1, 1, 1, -1), and (18) every such A arises from exactly one
+    B. (19) The real span of the six and the four products of three is closed
+    under the commutator. TWO CLASSES. (20) Two Clifford sets E, E' of one
+    matrix G are conjugate by an invertible U with U^H G U = G, up to one
+    overall sign: E' i U = U E i for every i, or E' i U = -U E i for every i.
+    (21) For nonzero G no U with U^H G U = G has E i U = -U E i for every i.
+    (22) If G is nonzero, a matrix U with U^H G U = G that commutes with the
+    four members of a Clifford family is a scalar of absolute value 1.
+    Together: the Clifford sets of a nonzero form that has one make exactly two
+    classes under the unitary group of the form, exchanged by E -> -E, and the
+    stabilizer of a Clifford set is the unit scalars. TWO FORMS. (23) The
+    matrices skew for both twisted a0 a1 a and twisted b0 b1 b are exactly the
+    i D x if and only if a0 b1 != a1 b0 and b conj(a) is not real; (24) the
+    matrices self-adjoint for both are exactly the D x under the same two
+    conditions, and only then. Neither form is assumed nondegenerate. THE TORUS
+    AGAINST THE SIX AND THE FOURFOLD PRODUCT. (25) For a Clifford family, B in
+    the six and real d, if B + d i omega = i D x then x = (t, t, -t + i v) with
+    v = 2d or v = -2d, and B^2 = (d^2 - t^2) + 2 d t omega; no form enters.
+    (26) If i D x is in the six then x = (t, t, -t). (27) If B + d i omega = i
+    D (0, 0, i v) then 4 d^2 = v^2 and B^2 = v^2/4. (28) If g is nonzero,
+    twisted g0 g1 g has a Clifford set with i D (1, 1, -1) in the six and i D
+    (0, 0, i) = B + d i omega for some B in the six and real d (an aligned
+    Clifford set) exactly when g0 g1 < 0; (29) it then has one with d = 1/2 and
+    one with d = -1/2. (30) If g is nonzero, a real-linear map c from R x R x C
+    to the matrices self-adjoint for twisted g0 g1 g with c(x)^2 = (x1^2 + x2^2
+    + 2 Re z^2) 1, a Clifford map of the trace form of the algebra, exists
+    exactly when g0 g1 < 0. (31) For two distinct real roots r0, r1 and any
+    complex root z of x^4 = x + 1, twisted r0 r1 z has aligned Clifford sets
+    with d = 1/2 and with d = -1/2. The entry is source-based. Statement 6 is
+    Pauli's lemma on the Dirac matrices (1936); statement 7 is the uniqueness,
+    up to a real factor, of the Hermitian form for which the generators are
+    self-adjoint (Besnard and Bizi 2018, Proposition 7; Sanders 2010, Theorem
+    3.5 and its proof, with squares +1, -1, -1, -1); statements 1 and 2 are the
+    case E = C^4, with fixed algebra R x R x C, of the description of the
+    Hermitian forms compatible with an etale algebra with involution as scaled
+    trace forms (Bayer-Fluckiger, Lee and Parimala 2018). Statements 12, 13 and
+    14 are stated in Pauli 1936 for four squares +1 (Lemme 4, Lemme 3 and the
+    Theoreme fondamental). Statements 15 and 19 are stated in Shirokov 2018
+    (Section 5.4, Table 6) and in Todorov 2011 (Proposition 2.2); statement 16
+    is statement 15 with the traces (the count 4 + 11 is in Kastrup 2008);
+    statements 17 and 18 are in Sanders 2010 (Proposition 2.6, for squares +1,
+    -1, -1, -1). A
+    special case of statements 20 and 22 is Sanders 2010, Theorem 3.5 (two
+    Clifford sets in one positivity class), and statement 21 is in the remark
+    after its proof. For nonsingular forms one inclusion of statement 24 is a
+    case of the canonical form of Mehl, Mehrmann and Xu 2000 (Lemma 4.3,
+    Theorem 4.4). Statement 30 is statement 4 restated by polarization. All are
+    proved here independently, in coordinates, without the Clifford algebra
+    library of Mathlib. Statements 4 and 8, which state the criterion in terms
+    of the two real entries of a twisted trace form, and the instances 9 and 10
+    were not found stated in the literature searched; they combine the
+    signature law of Bayer-Fluckiger, Lee and Parimala with the criterion that
+    a nondegenerate Hermitian form on C^4 has a Clifford set exactly when its
+    signature is (2, 2). Also not found stated in the literature searched (the
+    README says what was searched): that the Clifford sets of one form make two
+    classes under its unitary group (statements 20 to 22 taken together); that
+    the operators skew for two forms are exactly the torus, with the converse
+    and for degenerate forms (statements 23 and 24); and statements 25 to 29
+    and 31, of which three ingredients are in print: the classification of the
+    Cartan subalgebras of su(2, 2) (Sugiura 1959; del Olmo, Rodriguez and
+    Winternitz 1996), the combination of the dilation with a Lorentz generator
+    (Braun, Korchemsky and Mueller 2003, equation (16)), and the form of the
+    square of an even element (Todorov 2011, equations (2.13)-(2.14)). The
+    proofs are explicit: generators with entries in Q(i) for twisted 1 (-1) 1
+    and transport along a congruence for existence; a vector on which the form
+    would have to be both nonnegative and negative for non-existence; a basis
+    of joint eigenvectors for the scalar commutant; the trace orthogonality of
+    the sixteen products for the basis; a standard family reached from a joint
+    eigenvector for Pauli's theorem; the sign with which each product passes
+    through the form for the unitary Lie algebra; 2 x 2 linear systems for the
+    two forms; and for statement 25 an identity on the diagonal in which, at
+    the two real places, a square that is >= 0 equals a square that is <= 0.
+    Controls, proved and not compared, show that the hypotheses of statements
+    2, 3, 4, 6, 7 and 8 cannot be dropped; TwistedClifford/ControlsExt.lean has
+    46 counterexamples for statements 12 to 31 and for their one-direction
+    forms in the library, among them four anticommuting
+    matrices with squares +1, +1, +1, +1 for which the conclusions of
+    statements 25 and 26 fail. The README's Scope section states the author's
+    physical reading as an identification of the author's framework.
   authors:
     - "Stephanie Alexander"
   license: "MIT"
@@ -67,7 +137,7 @@ classification:
   # problems in quantum theory: the Dirac matrices and the Dirac adjoint).
   # arXiv: math.RA, math-ph, math.NT. The classification is the mathematics
   # of the compared statements; the README's Scope section states the
-  # author's physical reading as an identification, not as a theorem.
+  # author's physical reading.
   arxiv: ["math.RA", "math-ph", "math.NT"]
   msc2020: ["15A66", "15A63", "11E39", "20G20", "81R25"]
 
@@ -105,30 +175,39 @@ sources:
       - "Wolfgang Pauli"
     id: "Annales de l'Institut Henri Poincaré 6 (1936), no. 2, 109-136; Numdam AIHP_1936__6_2_109_0"
     type: "paper"
-    location: "Lemme 7; equation (10) and the lines after it"
+    location: "Lemme 3, Lemme 4, the Théorème fondamental and Lemme 7; equation (10) and the lines after it"
     relationship: "independently-proves"
     author_endorsement: "n/a"
     note: >-
-      Lemme 7: a 4 x 4 matrix commuting with each of the four Dirac matrices
-      is a multiple of the unit matrix. Pauli's four matrices have squares
-      +1; replacing E 3 by i E 3 passes between his convention and the
-      squares +1, +1, +1, -1 of compared statement 6, and changes neither the
-      anticommutation nor the commutant. Equation (10) and the lines after
-      it: a matrix A with (gamma^mu)^dagger A = A gamma^mu exists, is
-      determined up to a numerical factor by Lemme 7, and can be taken
-      Hermitian; that is the route of the Lean proof of statement 7 (scalar
-      commutant, then reality from the two Hermitian conditions). Read only as
-      text snippets returned by a full-text search of the scanned reprint in
-      Pauli's Collected Scientific Papers (Interscience 1964, vol. 2,
-      753-780): no page image and no continuous page was seen, the statement
-      of Lemme 7 was assembled from overlapping snippets, and its page was
-      not determined.
+      Lemme 7: a 4 x 4 matrix commuting with each of the four Dirac matrices is
+      a multiple of the unit matrix. Pauli's four matrices have squares +1;
+      replacing E 3 by i E 3 passes between his convention and the squares +1,
+      +1, +1, -1 of compared statement 6, and changes neither the
+      anticommutation nor the commutant. Equation (10) and the lines after it:
+      a matrix A with (gamma^mu)^dagger A = A gamma^mu exists, is determined up
+      to a numerical factor by Lemme 7, and can be taken Hermitian; that is the
+      route of the Lean proof of statement 7 (scalar commutant, then reality
+      from the two Hermitian conditions). Lemme 3: the sum of the diagonal
+      elements of the sixteen products gamma^A vanishes, with an exception
+      (compared statement 13; the end of the sentence was not recovered from
+      the scan). Lemme 4: the gamma^A are linearly independent, and an
+      arbitrary 4 x 4 matrix is a combination of them (statement 12). Théorème
+      fondamental: for two sets gamma^mu and gamma'^mu of four matrices with
+      the relations there is a nonsingular S with gamma'^mu = S gamma^mu S^(-1)
+      (statement 14); the scan's page marks put it across pages 109-110 of the
+      1936 printing, and the paper later calls it théorème I. Read only as text
+      snippets returned by a full-text search of the scanned reprint in Pauli's
+      Collected Scientific Papers (ed. Kronig and Weisskopf, Interscience 1964,
+      vol. 2, 753-780): no page image and no continuous page was seen, the
+      statements were assembled from overlapping snippets with the symbols
+      restored by hand, the pages of the lemmas were not determined, and the
+      1936 printing was not opened.
   - title: "The locally covariant Dirac field"
     authors:
       - "Ko Sanders"
     id: "Reviews in Mathematical Physics 22 (2010), 381-430; DOI 10.1142/S0129055X10003990; arXiv:0911.1304"
     type: "paper"
-    location: "Theorem 2.2 (Fundamental Theorem) and Theorem 3.5 (arXiv v2, pp. 3 and 10-11)"
+    location: "Theorem 2.2 (Fundamental Theorem), Proposition 2.6, and Theorem 3.5 with the remark after its proof (arXiv v2, pp. 3, 4-5 and 10-11)"
     relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
@@ -144,8 +223,18 @@ sources:
       Compared statements 6 and 7 are these facts for squares +1, +1, +1, -1
       (statement 7 without the positivity condition, so up to a real factor).
       Statement 5 is the irreducibility applied to the kernel of G, which is
-      stable under every operator self-adjoint for G. Cited passages read in
-      the full text (arXiv v2).
+      stable under every operator self-adjoint for G. Theorem 2.2 is also
+      compared statement 14 for squares +1, -1, -1, -1. Proposition 2.6: S g_b
+      S^(-1) = g_a Lambda^a_b, and the inverse of the derivative of S -> Lambda
+      is lambda -> (1/4) lambda^b_a g_b g^a, checked in the proof; compared
+      statements 17 and 18 are this for squares +1, +1, +1, -1, in terms of
+      commutators. Theorem 3.5 with A' = A gives an intertwiner L, unique up to
+      a sign, with L^* A L = A for two representations in one positivity class:
+      a special case of statements 20 and 22, in which the second alternative
+      of statement 20 is excluded by hypothesis. The remark after the proof,
+      gamma_5^* A_0 gamma_5 = -A_0, where gamma_5 sends each g_a to its
+      negative (Lemma 2.1), with the uniqueness of Theorem 2.2, is statement
+      21. Cited passages read in the full text (arXiv v2).
   - title: "Embeddings of maximal tori in classical groups and explicit Brauer-Manin obstruction"
     authors:
       - "Eva Bayer-Fluckiger"
@@ -241,53 +330,261 @@ sources:
       5. For A = D x with x1 != x2 and z non-real it gives statements 1 and 2
       for invertible Hermitian G, and the signature rule. Theorem 1.1 was
       read (arXiv v1); the book was not opened.
+  - title: "Clifford algebras and their applications to Lie groups and spinors"
+    authors:
+      - "D. S. Shirokov"
+    id: "in: Proceedings of the Nineteenth International Conference on Geometry, Integrability and Quantization (Sofia: Avangard Prima, 2018), 11-53; DOI 10.7546/giq-19-2018-11-53; arXiv:1709.06608"
+    type: "paper"
+    location: "Section 5.4, Table 6, rows 6 and 14; Theorems 14-15; Theorem 27 (arXiv v2)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Table 6, row 6: the group of the elements U of the complexified Clifford
+      algebra of a space of dimension n = p + q with U^(dagger-reverse) U = e
+      (reversion with complex conjugation) has as Lie algebra the grades
+      congruent to 2 and 3 modulo 4 together with i times the grades congruent
+      to 0 and 1; its dimension is 2^n, and for n even and q != 0 the group is
+      isomorphic to U(2^((n-2)/2), 2^((n-2)/2)). For n = 4 this is 6 + 4 and i
+      (1 + 4 + 1): compared statement 15, and with the traces statement 16. Row
+      14: the Lie algebra of the real group is the grades 2 and 3, the span of
+      statement 19; the commutation relations by grade are equation (5) of the
+      same author's arXiv:1409.2452. The table gives no proof and refers to
+      Snygg 1997 and to Shirokov, arXiv:1704.03713 (neither opened). Theorem
+      27, called Pauli's, is the conjugacy of statement 14; Theorems 14-15 say
+      that the basis of products is orthonormal for Tr(U^dagger V) (statements
+      12 and 13). In the source the group is defined inside the Clifford
+      algebra; in the compared statements the matrix G is given and the
+      Clifford set is a hypothesis. Cited passages read in the full text (arXiv
+      v2, Sections 3.4, 4.2 and 5.4; pages 1-3 of arXiv:1409.2452); the paper
+      was not read from beginning to end. The DOI was checked against Crossref.
+  - title: "Clifford algebras and spinors"
+    authors:
+      - "I. Todorov"
+    id: "Bulgarian Journal of Physics 38 (2011), 3-28; arXiv:1106.3197"
+    type: "paper"
+    location: "Proposition 2.2; equations (2.13)-(2.14) (arXiv v2)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proposition 2.2: (a) the pseudo-antihermitian elements span the
+      16-dimensional Lie algebra u(2, 2); (b) sp(4, R) is spanned by the
+      gamma_mu nu and by the odd elements gamma_mu. The proof is left to the
+      reader. These are compared statements 15 and 19 in his convention: his
+      generators are skew for the form, and correspond to the products of three
+      members used here (a hand check made for this entry). Equations
+      (2.13)-(2.14): every even element is z^0 + z^j gamma_0j with z = x +
+      omega y and omega^2 = -1, so a combination of the six squares to a real
+      number plus a real multiple of omega: the shape of the last clause of
+      statement 25, whose two coefficients d^2 - t^2 and 2 d t are determined
+      here. Cited passages read in the full text (arXiv v2, Section 2).
+  - title: "On the advancements of conformal transformations and their associated symmetries in geometry and theoretical physics"
+    authors:
+      - "H. A. Kastrup"
+    id: "Annalen der Physik 17 (2008), 631-690; arXiv:0808.2730"
+    type: "paper"
+    location: "Section 5.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Says that the 15 generators of SU(2, 2) can be expressed by the four
+      Dirac matrices and their eleven independent products: the count 4 + 11 of
+      compared statement 16. Section 5.1 read in the full text (arXiv version).
+  - title: "Spinorial description for Lorentzian hs-IKKT"
+    authors:
+      - "Harold C. Steinacker"
+      - "Tung Tran"
+    id: "arXiv:2312.16110"
+    type: "paper"
+    location: "equations (2.4a) and (3.4)-(3.5) (arXiv v1)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      A preprint. Writes generators Sigma_mu nu, Sigma_mu 4, Sigma_mu 5 and
+      Sigma_45 = (1/2) gamma_0 gamma_1 gamma_2 gamma_3 that are said to satisfy
+      the su(2, 2) algebra, and calls the generator with indices 45 the
+      dilation; it is the one place read that gives the fourfold product this
+      name. Background for the names the README uses for the fifteen of
+      statement 16 and for i omega; the names are not formalized. Sections 2 to
+      3.1 read in the full text (arXiv v1).
+  - title: "Dirac equation: representation independence and tensor transformation"
+    authors:
+      - "M. Arminjon"
+      - "F. Reifler"
+    id: "Brazilian Journal of Physics 38 (2008), 248-258; arXiv:0707.1829"
+    type: "paper"
+    location: "Appendix A, Theorems 1 and 3; Theorem 5 (arXiv v3)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited beside Pauli 1936 and Sanders 2010 for the basis and the conjugacy
+      theorem (Appendix A, Theorems 1 and 3), and for statement 21: Theorem 5
+      says that the matrix A gamma^0 is either positive definite or negative
+      definite. Cited passages read in the full text (arXiv v3).
+  - title: "Canonical forms for doubly structured matrices and pencils"
+    authors:
+      - "C. Mehl"
+      - "V. Mehrmann"
+      - "H. Xu"
+    id: "Electronic Journal of Linear Algebra 7 (2000), 112-151; DOI 10.13001/1081-3810.1051"
+    type: "paper"
+    location: "Theorem 2.3; Lemma 4.3; Theorem 4.4, types (1)-(3); Remark 4.1(3) (authors' posted copy; its numbering was not compared with the journal's)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem 2.3: the canonical form of a regular Hermitian pencil (proved
+      there by reference to Thompson 1976, not opened). Lemma 4.3: a matrix
+      self-adjoint for two nonsingular Hermitian forms is block diagonal along
+      the spectrum of the pencil. Theorem 4.4, types (1)-(3): with four
+      distinct eigenvalues, two real and one conjugate pair, the matrix is
+      diag(l1, l2, l, conj l) (a reading of the case p = 1 made for this
+      entry). For nonsingular forms this is one inclusion of compared statement
+      24: when the two conditions hold, a matrix self-adjoint for both forms is
+      a D x. Remark 4.1(3), that A is H-self-adjoint if and only if iA is
+      H-skew-adjoint, passes to statement 23. Statements 23 and 24 allow
+      degenerate forms and state the converse; neither was found there. Cited
+      passages read in the authors' posted copy (Sections 2 to 4.1). The DOI
+      was checked against Crossref.
+  - title: "Conjugate classes of Cartan subalgebras in real semisimple Lie algebras"
+    authors:
+      - "M. Sugiura"
+    id: "Journal of the Mathematical Society of Japan 11 (1959), no. 4, 374-434; DOI 10.2969/jmsj/01140374"
+    type: "paper"
+    location: "Section 3, type (A III), ending on p. 401"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      For the real form of type A III of index m there are m + 1 conjugacy
+      classes of Cartan subalgebras, told apart by the dimension of the vector
+      part. Background for statements 25 to 29: su(2, 2) is of this type with m
+      = 2. The paper does not place a Cartan subalgebra against the Lorentz
+      algebra and the dilation. Section 3, type A, read as the text of the
+      journal scan.
+  - title: "The conformal group SU(2,2) and integrable systems on a Lorentzian hyperboloid"
+    authors:
+      - "M. A. del Olmo"
+      - "M. A. Rodríguez"
+      - "P. Winternitz"
+    id: "Fortschritte der Physik 44 (1996), 199-233; arXiv:hep-th/9407080"
+    type: "paper"
+    location: "Section 2, Table 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Table 1 lists twelve classes of maximal abelian subalgebras of su(2, 2),
+      three of them Cartan subalgebras; among them M2, described as Cartan
+      noncompact, orthogonally decomposable of type (1, 0) + (0, 1) + (1, 1),
+      which is the type of the torus of this entry when g0 g1 < 0 (a reading
+      made for this entry). Background for statements 25 to 29; the paper does
+      not place a Cartan subalgebra against the Lorentz algebra and the
+      dilation. Section 2 and Table 1 read in the full text (arXiv version).
+  - title: "The uses of conformal symmetry in QCD"
+    authors:
+      - "V. M. Braun"
+      - "G. P. Korchemsky"
+      - "D. Müller"
+    id: "Progress in Particle and Nuclear Physics 51 (2003), 311-398; arXiv:hep-ph/0306057"
+    type: "paper"
+    location: "Section 2.1, equation (16)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Equation (16): L_0 = (i/2)(D + M_{-+}), E = (i/2)(D - M_{-+}), the sum
+      and the difference of the dilation D and a Lorentz generator, where E is
+      said to count the twist. Background for statement 27, where i D (0, 0, i)
+      is an element of the six plus or minus one half of i omega. No Cartan
+      subalgebra appears there. Section 2.1 read in the full text (arXiv
+      version).
 
 status:
   scope: >-
-    Formalized: eleven compared theorems of the namespace TwistedClifford,
-    torus_comm_iff, isTwisted_iff_exists_twisted, exists_timelike_iff,
-    exists_clifford_iff, clifford_eq_zero_of_det_eq_zero, commutant_scalar,
-    form_unique, torus_clifford_iff, quartic_tick_clifford,
-    not_clifford_untwisted and exists_quartic_roots. The Challenge carries
-    the definitions dvec, D, IsTwisted, twisted, IsSelfAdjointFor, eta and
-    IsCliffordFor byte-identically with TwistedClifford/Defs.lean and imports
-    Mathlib only. Proved in the repository, not compared: the explicit
-    Clifford set canE for twisted 1 (-1) 1 (TwistedClifford.canE_clifford);
-    the forms of statements 3, 4, 7 and 8 with fuller hypotheses
+    Formalized: thirty-one compared theorems of the namespace TwistedClifford.
+    Statements 1 to 11: torus_comm_iff, isTwisted_iff_exists_twisted,
+    exists_timelike_iff, exists_clifford_iff, clifford_eq_zero_of_det_eq_zero,
+    commutant_scalar, form_unique, torus_clifford_iff, quartic_tick_clifford,
+    not_clifford_untwisted and exists_quartic_roots. Statements 12 to 31:
+    cprod_basis, trace_cprod, pauli, skew_iff, skew_trace_zero_iff,
+    lorentz_action, lorentz_action_surjective, ten_bracket,
+    clifford_conj_unitary, clifford_not_conj_neg, unitary_stabilizer,
+    skew_inter_iff_sharp, selfAdjoint_inter_iff_sharp, torus_lorentz_dilation,
+    torus_lorentz, time_generator, exists_aligned_iff,
+    exists_aligned_both_delta, exists_clifford_map_iff and quartic_aligned. The
+    Challenge carries the sixteen definitions dvec, D, IsTwisted, twisted,
+    IsSelfAdjointFor, eta, IsCliffordFor, IsSkewFor, IsUnitaryFor,
+    IsCliffordFamily, cprod, omega, phase, lorentz, ten and etaR
+    byte-identically with TwistedClifford/Defs.lean and imports Mathlib only.
+    Proved in the repository, not compared: the explicit Clifford set canE for
+    twisted 1 (-1) 1 (TwistedClifford.canE_clifford); the forms of statements
+    3, 4, 7 and 8 with fuller hypotheses
     (TwistedClifford.exists_timelike_iff_of_ne_zero,
     TwistedClifford.exists_clifford_iff_of_ne_zero,
     TwistedClifford.form_unique_of_det_ne_zero,
     TwistedClifford.torus_clifford_iff_of_det_ne_zero) and statement 9 for an
     arbitrary nonzero complex entry in place of a root
-    (TwistedClifford.quartic_tick_clifford_of_ne_zero), from which the
-    compared forms are derived (the declarations Solution.lean cites, with
-    names ending _aux, _of_or, _of_g, _of_ne_zero, _at_root); statement 1 for
-    a single x with x1 != x2 and z
-    non-real, so that one generic multiplication already forces the pattern
-    (TwistedClifford.torus_comm_iff_single); the real dimension 4 of the
-    space of Hermitian matrices of statement 2
+    (TwistedClifford.quartic_tick_clifford_of_ne_zero), from which the compared
+    forms are derived (the declarations Solution.lean cites, with names ending
+    _aux, _of_or, _of_g, _of_ne_zero, _at_root); statement 1 for a single x
+    with x1 != x2 and z non-real, so that one generic multiplication already
+    forces the pattern (TwistedClifford.torus_comm_iff_single); the real
+    dimension 4 of the space of Hermitian matrices of statement 2
     (TwistedClifford.finrank_hermitianCommutant); the product of two distinct
-    real roots of x^4 = x +
-    1 is negative (TwistedClifford.quartic_roots_mul_neg) and the quartic has
-    at most two real roots (TwistedClifford.quartic_at_most_two_real_roots);
-    and controls showing that hypotheses are used
-    (TwistedClifford/Controls.lean): statement 2 fails without the Hermitian
-    hypothesis (TwistedClifford.isTwisted_iff_exists_twisted_needs_hG),
-    statement 6 fails when any one of the
-    four commutation hypotheses is dropped
-    (TwistedClifford.commutant_scalar_needs_each), statement 4 fails for g =
-    0 (TwistedClifford.exists_clifford_iff_needs_hg), statement 3 fails for
-    g0 = g1 = 0 (TwistedClifford.exists_timelike_iff_needs_a_real_place),
-    statement 7 fails for G = 0 and without either Hermitian hypothesis
+    real roots of x^4 = x + 1 is negative
+    (TwistedClifford.quartic_roots_mul_neg) and the quartic has at most two
+    real roots (TwistedClifford.quartic_at_most_two_real_roots); and controls
+    showing that hypotheses are used (TwistedClifford/Controls.lean): statement
+    2 fails without the Hermitian hypothesis
+    (TwistedClifford.isTwisted_iff_exists_twisted_needs_hG), statement 6 fails
+    when any one of the four commutation hypotheses is dropped
+    (TwistedClifford.commutant_scalar_needs_each), statement 4 fails for g = 0
+    (TwistedClifford.exists_clifford_iff_needs_hg), statement 3 fails for g0 =
+    g1 = 0 (TwistedClifford.exists_timelike_iff_needs_a_real_place), statement
+    7 fails for G = 0 and without either Hermitian hypothesis
     (TwistedClifford.form_unique_needs_det,
     TwistedClifford.form_unique_needs_hG,
-    TwistedClifford.form_unique_needs_hG'), and statement 8 fails for G = 0
-    and without the Hermitian hypothesis
+    TwistedClifford.form_unique_needs_hG'), and statement 8 fails for G = 0 and
+    without the Hermitian hypothesis
     (TwistedClifford.torus_clifford_iff_needs_hdet,
-    TwistedClifford.torus_clifford_iff_needs_hG). Not formalized: the
-    signature of a twisted trace form as a statement about signatures (the
-    statements are in terms of the sign of g0 g1), and the general theorems
-    of the sources for arbitrary dimension or an arbitrary etale algebra.
+    TwistedClifford.torus_clifford_iff_needs_hG). For statements 12 to 31, also
+    proved and not compared: omega^2 = -1 and the anticommutation of omega with
+    each member (TwistedClifford.omega_sq, TwistedClifford.omega_anti); the
+    forms of statements 15, 16, 20 and 22 with fuller hypotheses
+    (TwistedClifford.skew_iff_aux, TwistedClifford.skew_trace_zero_iff_aux,
+    TwistedClifford.clifford_conj_unitary_aux,
+    TwistedClifford.unitary_stabilizer_aux), statements 23 and 24 in the
+    direction from the two conditions (TwistedClifford.skew_inter_iff,
+    TwistedClifford.selfAdjoint_inter_iff) and the existence half of statement
+    28 (TwistedClifford.exists_aligned); that a nonzero matrix with a Clifford
+    set is a complex multiple of a Hermitian matrix
+    (TwistedClifford.extC_hermitian_multiple); that the coefficient d of
+    statements 28, 29 and 31 is 1/2 or -1/2 (TwistedClifford.aligned_delta_eq);
+    and the controls of TwistedClifford/ControlsExt.lean, a file of 120
+    theorems and 14 definitions with 46 counterexamples (names containing
+    _needs_; each is explicit data satisfying the other hypotheses of a
+    statement, or of its one-direction form in the library, for which its
+    conclusion fails) and four theorems on the joint satisfiability of
+    hypotheses (names ending _hyps_inhabited). Among the counterexamples: the two halves of the
+    hypothesis IsCliffordFamily, the squares and the anticommutation, are
+    deleted separately in statements 12, 13, 14, 17, 18, 19, 25 and 27; G != 0
+    is needed in statements 15, 16, 21 and 22; the conclusions of statements 25
+    and 26 fail for four anticommuting matrices with squares +1, +1, +1, +1
+    (TwistedClifford.torus_lorentz_dilation_needs_signature,
+    TwistedClifford.torus_lorentz_needs_signature); and both signs in statement
+    25 occur (TwistedClifford.torus_lorentz_dilation_both_signs). No control
+    was written for the membership hypotheses of statement 19, for the Clifford
+    hypothesis of statements 15 and 16, for statement 27 with other signs of
+    the squares, or for the hypothesis h1 of statement 31 (the control is
+    written for h0); in statements 20, 21 and 22 the Clifford hypothesis was
+    deleted as a whole, not half by half. Not formalized: the signature of a
+    twisted trace form as a statement about signatures (the statements are in
+    terms of the sign of g0 g1); the isomorphism types of the Lie algebras (the
+    six as so(3, 1), the span of statement 19 as sp(4, R), the fifteen as su(2,
+    2)), the statements being about real spans of matrices; that the map of
+    statements 17 and 18 respects commutators; that the six are closed under
+    the commutator (no theorem of the library states that closure, which the
+    reading of the six as a Lie algebra needs beside statements 17 and 18; it
+    follows from statements 6, 13, 17 and 18 with the Jacobi identity, and the
+    closure of the six together with the four products of three is statement
+    19); and the general theorems of the sources for arbitrary dimension or an
+    arbitrary etale algebra.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -298,19 +595,37 @@ automation:
       models: ["Anthropic Claude (Fable/Opus-class, 2026)"]
       framework: "Claude Code"
       tool_setup: >-
-        AI-assisted proof drafting and error-loop iteration against lake
-        build under the author's direction. Claude found the explicit
-        generators, wrote the Lean proofs of the compared statements, wrote
-        the controls and the forms with weakened hypotheses, and assembled
-        the Challenge and Solution. Every compared declaration was
-        axiom-audited.
+        AI-assisted proof drafting and error-loop iteration against lake build
+        under the author's direction. Claude found the explicit generators,
+        wrote the Lean proofs of the compared statements, wrote the controls
+        and the forms with weakened hypotheses, and assembled the Challenge and
+        Solution. For statements 12 to 31 the main session drafted the
+        statements from two exact computations in the author's research notes
+        and checked them in exact arithmetic and numerically before any proof
+        was written; a separate agent audited them before the proving began,
+        with random checks of its own (8,000 combinations on statement 25); two
+        proving agents, each in its own copy of the package, wrote the proofs
+        (statements 12 to 22 in six compile attempts, statements 23 to 31 in
+        five); a third agent tried to delete each hypothesis and wrote
+        TwistedClifford/ControlsExt.lean. The main session rebuilt the
+        package after each stage. Every compared declaration was axiom-audited.
       cost:
         spend_usd: "subscription-based"
         hardware: "local machine"
       prompting_notes: >-
-        Statements fixed first. A separate pass tried to delete each
-        hypothesis and recorded a kernel-checked counterexample or a
-        strengthened statement for each.
+        Statements fixed first. A separate pass tried to delete each hypothesis
+        and recorded a kernel-checked counterexample or a strengthened
+        statement for each. For statements 12 to 31 the audit before the
+        proving found no statement false, and changes to four statements and
+        one change of name followed from it; the hypothesis-deleting pass found
+        no statement false or vacuous, and the compared statements changed as a
+        result (the Hermitian hypothesis deleted in statements 15 and 16; the
+        Hermitian and nonzero hypotheses deleted in statement 20, with
+        invertibility added; the self-adjointness part deleted in statement
+        22; statements 23 and 24 replaced by their if-and-only-if forms;
+        statement 28 made an equivalence and statement 29 added; statement 31
+        given both coefficients). The status section names the hypotheses of
+        statements 12 to 31 for which no control was written.
     - method: "manual"
       models: []
       framework: "n/a"
@@ -344,9 +659,40 @@ fidelity:
     entries g0, g1 may be zero (the form is then degenerate and has no
     Clifford set); in statement 3, g may be zero. (e) THE QUARTIC. Statement
     9 takes any two distinct real roots r0, r1 and any complex root z of x^4
-    = x + 1; z is not assumed non-real (z is nonzero because 0 is not a
-    root). Statement 11 shows that two distinct real roots and a non-real
-    root exist.
+    = x + 1; z is not assumed non-real (z is nonzero because 0 is not a root).
+    Statement 11 shows that two distinct real roots and a non-real root exist.
+    (f) THE SIGNS OF THE SQUARES. IsCliffordFamily E asks for the squares +1,
+    +1, +1, -1 and the anticommutation, and for no form. Pauli 1936 has four
+    squares +1, and Sanders 2010 has +1, -1, -1, -1. Multiplying members by i
+    passes between the conventions (E 3 for Pauli's; all four, with a change of
+    order, for Sanders's); statements 12, 13 and 14 are unchanged by it, and
+    the real spans of statements 15 to 19 and 25 to 29 are stated for the
+    squares used here. The signs matter in statements 25 and 26: for four
+    squares +1 their conclusions fail
+    (TwistedClifford.torus_lorentz_needs_signature). (g) SKEW AND SELF-ADJOINT.
+    A Clifford set consists of matrices self-adjoint for G (E^H G = G E); the
+    Lie algebra statements use IsSkewFor G X, X^H G + G X = 0, and X is
+    self-adjoint for G exactly when i X is skew. Todorov 2011 takes generators
+    that are skew for the form; they correspond to the products of three
+    members here. phase S is 1 when S has two or three elements and i
+    otherwise, so that phase S * cprod E S is skew for G. (h) SPANS. lorentz E
+    and ten E are predicates: a matrix is a real combination of the six
+    products of two members, or of those and the four products of three. No Lie
+    subalgebra structure and no isomorphism type is stated. Statements 17 and
+    18 give the action of the six on the span of the members as a real matrix A
+    with A^T etaR + etaR A = 0, etaR = diag(1, 1, 1, -1); A l k is the
+    coefficient of E l in B E k - E k B. (i) DEGENERATE FORMS. Statements 23
+    and 24 have no hypothesis: either form may be degenerate or zero, where the
+    canonical forms of the literature are for nonsingular forms; the two
+    conditions a0 b1 != a1 b0 and b conj(a) not real are part of the
+    equivalence. Statement 20 has no hypothesis on G (for G = 0 every matrix
+    preserves G), and statements 15, 16 and 20 do not assume G Hermitian. (j)
+    THE COEFFICIENT d. In statements 25 to 29 and 31 the combination is B + d
+    (i omega) with d real, written delta in Lean. The sign of d depends on the
+    order of the members: exchanging two members keeps the six and changes
+    omega to -omega. In statement 30 the quadratic form x1^2 + x2^2 + 2 Re(z^2)
+    is the trace of x^2 in R x R x C. In statement 31, as in statement 9, z is
+    not assumed non-real.
   notes: >-
     The explicit generators for twisted 1 (-1) 1 have entries in Q(i) and are
     checked by matrix computation in Lean
@@ -357,12 +703,16 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed by the author. The literature check behind the sources
-    above was made in AI-assisted (Claude) sessions under the author's
-    direction and checked by separate claim-audit passes; that is the
-    author's own checking, not a distinct review. BUILD.txt records the exact
-    technical verification performed. No independent human peer review or
-    endorsement is implied.
+    Self-assessed by the author. The literature check behind the sources above
+    was made in AI-assisted (Claude) sessions under the author's direction and
+    checked by separate claim-audit passes; that is the author's own checking,
+    not a distinct review. For statements 12 to 31 the statements were audited
+    by a separate AI agent before the proving, and a third AI agent tried to
+    delete each hypothesis after it (TwistedClifford/ControlsExt.lean); these
+    too are the author's own checking. The sources for statements 12 to 31 were
+    read at the cited passages only, none in full; the README gives the read
+    level of each. BUILD.txt records the exact technical verification
+    performed. No independent human peer review or endorsement is implied.
 
 alignment:
   namespace: "TwistedClifford"
@@ -382,7 +732,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "If g0 or g1 is nonzero, a self-adjoint E with E^2 = -1 exists for twisted g0 g1 g exactly when g0 g1 < 0."
-    - source: "Besnard and Bizi 2018, Propositions 7 and 8, combined with Bayer-Fluckiger, Lee and Parimala 2018, Proposition 3.4.2 and its proof; the combined statement was not found in print"
+    - source: "Besnard and Bizi 2018, Propositions 7 and 8, combined with Bayer-Fluckiger, Lee and Parimala 2018, Proposition 3.4.2 and its proof; the combined statement was not found stated in the literature searched"
       lean: "TwistedClifford.exists_clifford_iff"
       module: "Solution"
       status: "proved"
@@ -402,7 +752,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "G and G' Hermitian, G nonzero; the conclusion is G' = c G with c real."
-    - source: "this work: statements 1, 2, 4 and 5 joined; not found in print"
+    - source: "this work: statements 1, 2, 4 and 5 joined; not found stated in the literature searched"
       lean: "TwistedClifford.torus_clifford_iff"
       module: "Solution"
       status: "proved"
@@ -422,6 +772,106 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "x^4 = x + 1 has two distinct real roots and a complex root with nonzero imaginary part."
+    - source: "Pauli 1936, Lemme 4, for four squares +1; Shirokov 2018, Theorems 14-15"
+      lean: "TwistedClifford.cprod_basis"
+      module: "Solution"
+      status: "proved"
+      note: "For a Clifford family E every 4 x 4 complex matrix is a combination of the sixteen ordered products cprod E S in exactly one way. Squares +1, +1, +1, -1; no form."
+    - source: "Pauli 1936, Lemme 3, for four squares +1"
+      lean: "TwistedClifford.trace_cprod"
+      module: "Solution"
+      status: "proved"
+      note: "For a Clifford family, cprod E S has trace 0 when S is nonempty."
+    - source: "Pauli 1936, Théorème fondamental, for four squares +1; Sanders 2010, Theorem 2.2, for squares +1, -1, -1, -1; Shirokov 2018, Theorem 27"
+      lean: "TwistedClifford.pauli"
+      module: "Solution"
+      status: "proved"
+      note: "Two Clifford families E, E' are conjugate: there is S with det S != 0 and E' i * S = S * E i for every i."
+    - source: "Shirokov 2018, Section 5.4, Table 6, row 6, for n = 4; Todorov 2011, Proposition 2.2(a)"
+      lean: "TwistedClifford.skew_iff"
+      module: "Solution"
+      status: "proved"
+      note: "If E is a Clifford set for G != 0, X is skew for G exactly when X is the sum over S of c S * phase S * cprod E S with real c S. G need not be Hermitian. In the sources the group is defined inside the Clifford algebra; here G is given and the Clifford set is a hypothesis."
+    - source: "Shirokov 2018, Section 5.4, Table 6, row 6, with statement 13; Kastrup 2008, Section 5.1 (the fifteen generators by the four Dirac matrices and their eleven products)"
+      lean: "TwistedClifford.skew_trace_zero_iff"
+      module: "Solution"
+      status: "proved"
+      note: "In the same setting, X is skew for G with trace 0 exactly when moreover c of the empty set is 0: the real span of fifteen products, 6 + 4 + 4 + 1."
+    - source: "Sanders 2010, Proposition 2.6, for squares +1, -1, -1, -1"
+      lean: "TwistedClifford.lorentz_action"
+      module: "Solution"
+      status: "proved"
+      note: "For a Clifford family E and B in lorentz E there is exactly one real 4 x 4 matrix A with A^T etaR + etaR A = 0 such that B E k - E k B is the sum over l of A l k E l for every k."
+    - source: "Sanders 2010, Proposition 2.6: the inverse of the derivative, lambda -> (1/4) lambda^b_a g_b g^a"
+      lean: "TwistedClifford.lorentz_action_surjective"
+      module: "Solution"
+      status: "proved"
+      note: "For a Clifford family, each real A with A^T etaR + etaR A = 0 arises in statement 17 from exactly one B in lorentz E."
+    - source: "Shirokov 2018, Section 5.4, Table 6, row 14, and arXiv:1409.2452, equation (5); Todorov 2011, Proposition 2.2(b)"
+      lean: "TwistedClifford.ten_bracket"
+      module: "Solution"
+      status: "proved"
+      note: "For a Clifford family, ten E, the real span of the six products of two members and the four products of three, is closed under the commutator."
+    - source: "Sanders 2010, Theorem 3.5, is the special case of two Clifford sets in one positivity class; the statement with both alternatives and no positivity condition was not found stated in the literature searched"
+      lean: "TwistedClifford.clifford_conj_unitary"
+      module: "Solution"
+      status: "proved"
+      note: "If E and E' are Clifford sets for the same G, there is U with det U != 0 and U^H G U = G such that E' i U = U E i for every i, or E' i U = -U E i for every i. No hypothesis on G."
+    - source: "Sanders 2010, the remark after the proof of Theorem 3.5 with Lemma 2.1 and the uniqueness of Theorem 2.2; Arminjon and Reifler 2008, Theorem 5"
+      lean: "TwistedClifford.clifford_not_conj_neg"
+      module: "Solution"
+      status: "proved"
+      note: "If E is a Clifford set for G != 0, no U with U^H G U = G has E i U = -U E i for every i."
+    - source: "Sanders 2010, Theorem 2.2 (the intertwiner is unique up to a nonzero complex factor), applied to a matrix preserving the form"
+      lean: "TwistedClifford.unitary_stabilizer"
+      module: "Solution"
+      status: "proved"
+      note: "If G != 0, E is a Clifford family, U^H G U = G and U commutes with every E i, then U = c 1 with |c| = 1. The E i need not be self-adjoint for G."
+    - source: "Mehl, Mehrmann and Xu 2000, Lemma 4.3, Theorem 4.4 and Remark 4.1(3), give one inclusion for nonsingular forms; the equivalence and the case of degenerate forms were not found stated in the literature searched"
+      lean: "TwistedClifford.skew_inter_iff_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "The matrices skew for both twisted a0 a1 a and twisted b0 b1 b are exactly the I * D x if and only if a0 b1 != a1 b0 and b conj(a) is not real. No hypothesis."
+    - source: "Mehl, Mehrmann and Xu 2000, Lemma 4.3 and Theorem 4.4, give one inclusion for nonsingular forms; the equivalence and the case of degenerate forms were not found stated in the literature searched"
+      lean: "TwistedClifford.selfAdjoint_inter_iff_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "The matrices self-adjoint for both forms are exactly the D x if and only if the same two conditions hold. No hypothesis."
+    - source: "this work; not found stated in the literature searched. In print: the form of the square of an even element (Todorov 2011, equations (2.13)-(2.14)) and the combination of the dilation with a Lorentz generator (Braun, Korchemsky and Müller 2003, equation (16))"
+      lean: "TwistedClifford.torus_lorentz_dilation"
+      module: "Solution"
+      status: "proved"
+      note: "For a Clifford family E, B in lorentz E and real d: if B + d (I omega E) = I D x then x = (t, t, -t + i v) with v = 2d or v = -2d, and B^2 = (d^2 - t^2) 1 + 2 d t omega E. No form enters."
+    - source: "this work: statement 25 with d = 0; not found stated in the literature searched. The classification of the Cartan subalgebras of su(2, 2) is in Sugiura 1959 and in del Olmo, Rodríguez and Winternitz 1996"
+      lean: "TwistedClifford.torus_lorentz"
+      module: "Solution"
+      status: "proved"
+      note: "For a Clifford family, if I D x is in lorentz E then x = (t, t, -t) for a real t."
+    - source: "this work: statement 25 at x = (0, 0, i v); not found stated in the literature searched"
+      lean: "TwistedClifford.time_generator"
+      module: "Solution"
+      status: "proved"
+      note: "For a Clifford family, B in lorentz E and real d, v: if B + d (I omega E) = I D (0, 0, i v) then 4 d^2 = v^2 and B^2 = (v^2/4) 1."
+    - source: "this work; not found stated in the literature searched"
+      lean: "TwistedClifford.exists_aligned_iff"
+      module: "Solution"
+      status: "proved"
+      note: "If g is nonzero, twisted g0 g1 g has a Clifford set E with I D (1, 1, -1) in lorentz E and I D (0, 0, i) = B + d (I omega E) for some B in lorentz E and real d exactly when g0 g1 < 0."
+    - source: "this work; not found stated in the literature searched"
+      lean: "TwistedClifford.exists_aligned_both_delta"
+      module: "Solution"
+      status: "proved"
+      note: "If g is nonzero and g0 g1 < 0, twisted g0 g1 g has such a Clifford set with d = 1/2 and one with d = -1/2. By statement 27 no other d occurs."
+    - source: "this work: statement 4 restated by polarization (a linear map c with c(x)^2 = q(x) 1 is a Clifford set on a q-orthogonal basis)"
+      lean: "TwistedClifford.exists_clifford_map_iff"
+      module: "Solution"
+      status: "proved"
+      note: "If g is nonzero, a real-linear map c from R x R x C to the matrices, with every c(x) self-adjoint for twisted g0 g1 g and c(x)^2 = (x1^2 + x2^2 + 2 Re(z^2)) 1, exists exactly when g0 g1 < 0. The quadratic form is the trace of x^2 in R x R x C."
+    - source: "this work: the instance of statement 29 at the roots of x^4 = x + 1"
+      lean: "TwistedClifford.quartic_aligned"
+      module: "Solution"
+      status: "proved"
+      note: "For two distinct real roots r0, r1 and any complex root z of x^4 = x + 1, twisted r0 r1 z has Clifford sets as in statement 28 with d = 1/2 and with d = -1/2. z is not assumed non-real."
 
 related_formalizations:
   - id: "https://github.com/Arthur742Ramos/SpinorLean/tree/5c890f3466da7433a133eb45c5372a55fbdab1da"
@@ -451,6 +901,27 @@ related_formalizations:
       proves that 4 is the least size. A search of its .lean files by terms
       found no scalar-commutant statement, no uniqueness of the Hermitian
       form and no fundamental theorem. No code is shared.
+  - id: "https://github.com/leanprover-community/physlib/tree/0dbc8f9d4cbb639944bb72e5b592d3d1f7337427"
+    relationship: "independent"
+    note: >-
+      Physlib at the head of its default branch on 2026-12-24 (1,964 .lean
+      files), searched for statements 12 to 31. Ten files were read by
+      declaration list; the tree as a whole was searched by path names only and
+      was not cloned. Physlib/Relativity/CliffordAlgebra.lean has
+      trace_star_γProd_mul_γProd and linearIndependent_γProd: the sixteen
+      ordered products of its explicit Dirac matrices are trace-orthogonal and
+      linearly independent over R.
+      PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean has
+      Fermion.Dirac.IsCliffordFamily (matrices of any size with squares +1, -1,
+      -1, -1; the name used in this entry, in another namespace) and
+      isLeast_size_isCliffordFamily. Physlib/Relativity/LorentzAlgebra/ has
+      lorentzAlgebra, the real 4 x 4 matrices with A^T eta = -eta A, with its
+      basis and brackets. Not in the files read: the conjugacy of two families,
+      a basis over C for an arbitrary family, the commutator action onto
+      lorentzAlgebra, su(2, 2), a torus. Between the commit searched on
+      2026-12-22 and this one 113 files changed, none under
+      Relativity/CliffordAlgebra, Fermions/Dirac or LorentzAlgebra. No code is
+      shared.
 
 acknowledgements: >-
   Built on Mathlib and the Lean 4 toolchain. The development used Anthropic

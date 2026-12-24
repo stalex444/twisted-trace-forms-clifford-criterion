@@ -47,6 +47,42 @@ def IsCliffordFor (G : Matrix (Fin 4) (Fin 4) ℂ) (E : Fin 4 → Matrix (Fin 4)
   (∀ i, IsSelfAdjointFor G (E i)) ∧ (∀ i, E i * E i = eta i • (1 : Matrix (Fin 4) (Fin 4) ℂ)) ∧
     ∀ i j, i ≠ j → E i * E j + E j * E i = 0
 
+/-- `X` is skew for the sesquilinear form with Gram matrix `G`: it lies in the Lie algebra of the
+unitary group of `G`. -/
+def IsSkewFor (G X : Matrix (Fin 4) (Fin 4) ℂ) : Prop := Xᴴ * G + G * X = 0
+
+/-- `U` preserves the sesquilinear form with Gram matrix `G`. -/
+def IsUnitaryFor (G U : Matrix (Fin 4) (Fin 4) ℂ) : Prop := Uᴴ * G * U = G
+
+/-- Four pairwise anticommuting matrices with squares `eta i`; no form enters. -/
+def IsCliffordFamily (E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) : Prop :=
+  (∀ i, E i * E i = eta i • (1 : Matrix (Fin 4) (Fin 4) ℂ)) ∧
+    ∀ i j, i ≠ j → E i * E j + E j * E i = 0
+
+/-- The product, in increasing order, of the members of `E` with index in `S`. -/
+def cprod (E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) (S : Finset (Fin 4)) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  (if 0 ∈ S then E 0 else 1) * (if 1 ∈ S then E 1 else 1) * (if 2 ∈ S then E 2 else 1) *
+    (if 3 ∈ S then E 3 else 1)
+
+/-- The fourfold product `E 0 * E 1 * E 2 * E 3`. -/
+def omega (E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  E 0 * E 1 * E 2 * E 3
+
+/-- `1` on the products of two or three members, `I` on the others. -/
+def phase (S : Finset (Fin 4)) : ℂ := if S.card = 2 ∨ S.card = 3 then 1 else I
+
+/-- The real span of the six products `E i * E j`, `i < j`. -/
+def lorentz (E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) : Submodule ℝ (Matrix (Fin 4) (Fin 4) ℂ) :=
+  Submodule.span ℝ {M | ∃ i j, i < j ∧ M = E i * E j}
+
+/-- The real span of the six products of two members and the four products of three. -/
+def ten (E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) : Submodule ℝ (Matrix (Fin 4) (Fin 4) ℂ) :=
+  Submodule.span ℝ {M | ∃ S : Finset (Fin 4), (S.card = 2 ∨ S.card = 3) ∧ M = cprod E S}
+
+/-- The real diagonal matrix `diag(1, 1, 1, -1)`. -/
+def etaR : Matrix (Fin 4) (Fin 4) ℝ := Matrix.diagonal ![1, 1, 1, -1]
+
 end
 
 end TwistedClifford
