@@ -5,7 +5,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Clifford sets for the twisted trace form on `ℂ⁴`
+# Clifford sets for the twisted trace forms on `ℂ⁴`
 
 A quartic number field with two real places and one complex place embeds into `ℂ⁴` by
 `a ↦ (σ₁ a, σ₂ a, σ₃ a, conj (σ₃ a))`, and in these coordinates multiplication by a field element
@@ -47,7 +47,7 @@ This file compares exactly these eleven statements.
 9. `quartic_tick_clifford`: `twisted r₀ r₁ z` has a Clifford set. Hypotheses: `r₀ ≠ r₁` are real
    roots of `x⁴ = x + 1` and `z` is a complex root of it; `z` is not assumed non-real.
 10. `not_clifford_untwisted`: `twisted 1 1 1` has no Clifford set. No hypothesis.
-11. `exists_quartic_roots`: non-vacuity for statement 9, `x⁴ = x + 1` has two distinct real roots
+11. `exists_quartic_roots`: non-vacuity for statement 9; `x⁴ = x + 1` has two distinct real roots
     and a complex root with nonzero imaginary part.
 
 Sources. The entry is source-based: several statements are known results, proved here

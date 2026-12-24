@@ -19,7 +19,8 @@ Key general fact proved here:
 set is either `0` or nondegenerate.  Consequences:
 * `form_unique_of_ne_zero` — `hdet` in `form_unique_of_det_ne_zero` can be weakened to `G ≠ 0`;
 * `exists_clifford_iff_of_g` — `h₀ h₁` in `exists_clifford_iff_of_ne_zero` are superfluous;
-* `torus_clifford_iff_of_ne_zero` — `hdet` in `torus_clifford_iff_of_det_ne_zero` can be weakened to `G ≠ 0`;
+* `torus_clifford_iff_of_ne_zero` — `hdet` in `torus_clifford_iff_of_det_ne_zero` can be weakened
+  to `G ≠ 0`;
 * `exists_clifford_iff_needs_hg` — `hg` cannot be deleted.
 -/
 
@@ -276,8 +277,8 @@ theorem form_unique_needs_h' :
   simp at h0 h1
   linarith
 
-/-- The Clifford relations (squares, anticommutation) cannot be deleted from `form_unique_of_det_ne_zero`, even
-keeping `G`-self-adjointness: `E i = 1`. -/
+/-- The Clifford relations (squares, anticommutation) cannot be deleted from
+`form_unique_of_det_ne_zero`, even keeping `G`-self-adjointness: `E i = 1`. -/
 theorem form_unique_needs_clifford_relations :
     ∃ (G G' : Matrix (Fin 4) (Fin 4) ℂ) (E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ),
       Gᴴ = G ∧ G'ᴴ = G' ∧ G.det ≠ 0 ∧ (∀ i, IsSelfAdjointFor G (E i)) ∧
@@ -450,8 +451,8 @@ theorem exists_clifford_iff_of_g (g₀ g₁ : ℝ) (g : ℂ) (hg : g ≠ 0) :
         exact absurd h (lt_irrefl 0)
     · exact exists_clifford_iff_of_ne_zero g₀ g₁ g h₀ h₁ hg
 
-/-- `hg` cannot be deleted from `exists_clifford_iff_of_ne_zero`: `diag(1, -1, 0, 0)` has opposite signs at
-the real places and no Clifford set. -/
+/-- `hg` cannot be deleted from `exists_clifford_iff_of_ne_zero`: `diag(1, -1, 0, 0)` has opposite
+signs at the real places and no Clifford set. -/
 theorem exists_clifford_iff_needs_hg :
     ¬ ((∃ E, IsCliffordFor (twisted 1 (-1) 0) E) ↔ (1 : ℝ) * (-1) < 0) := by
   intro h
@@ -519,7 +520,8 @@ theorem torus_clifford_iff_of_ne_zero {G : Matrix (Fin 4) (Fin 4) ℂ} (hG : G�
   · rintro ⟨g₀, g₁, g, rfl, hg, hlt⟩
     obtain ⟨E, hE⟩ := (exists_clifford_iff_of_ne_zero g₀ g₁ g (left_ne_zero_of_mul hlt.ne)
       (right_ne_zero_of_mul hlt.ne) hg).mpr hlt
-    exact (torus_clifford_iff_of_det_ne_zero hG (clifford_det_ne_zero hE hne)).mpr ⟨g₀, g₁, g, rfl, hg, hlt⟩
+    exact (torus_clifford_iff_of_det_ne_zero hG (clifford_det_ne_zero hE hne)).mpr
+      ⟨g₀, g₁, g, rfl, hg, hlt⟩
 
 /-- `hG` cannot be deleted from `isTwisted_iff_exists_twisted_aux`. -/
 theorem isTwisted_iff_exists_twisted_needs_hG :
@@ -530,13 +532,15 @@ theorem isTwisted_iff_exists_twisted_needs_hG :
   have h00 := congrArg Complex.im (congrFun (congrFun hG 0) 0)
   simp at h00
 
-/-- Both sides of `torus_clifford_iff_of_det_ne_zero` can be false with `hG`, `hdet` satisfied (the untwisted
-trace form). -/
+/-- `twisted 1 1 1` is its own inverse. -/
 theorem twisted_111_mul_self : twisted 1 1 1 * twisted 1 1 1 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [twisted, Matrix.mul_apply, Fin.sum_univ_four]
 
+/-- The untwisted trace form is nondegenerate: with `twisted_hermitian`, the hypotheses `hG`,
+`hdet` of `torus_clifford_iff_of_det_ne_zero` hold for it, and both sides are false
+(`not_clifford_untwisted_aux`). -/
 theorem untwisted_nondegenerate : (twisted 1 1 1).det ≠ 0 :=
   Matrix.det_ne_zero_of_right_inverse twisted_111_mul_self
 
@@ -666,7 +670,8 @@ theorem quartic_tick_clifford_needs_h₀ :
   linarith
 
 /-- The instance the prose describes: the complex-place entry is itself a root of the quartic.
-(`quartic_tick_clifford_of_ne_zero` is stated for an arbitrary `g ≠ 0`; a root is automatically nonzero.) -/
+(`quartic_tick_clifford_of_ne_zero` is stated for an arbitrary `g ≠ 0`; a root is automatically
+nonzero.) -/
 theorem quartic_tick_clifford_at_root {r₀ r₁ : ℝ} (h₀ : r₀ ^ 4 = r₀ + 1) (h₁ : r₁ ^ 4 = r₁ + 1)
     (hne : r₀ ≠ r₁) {z : ℂ} (hz : z ^ 4 = z + 1) : ∃ E, IsCliffordFor (twisted r₀ r₁ z) E :=
   quartic_tick_clifford_of_ne_zero h₀ h₁ hne (by
@@ -767,8 +772,8 @@ theorem no_timelike_zero_right {g₀ : ℝ} {g : ℂ} (h₀ : g₀ ≠ 0)
     rw [conj_mul_conj swapMat_mul, hsq, mul_neg, mul_one, neg_mul, swapMat_mul]
   exact no_timelike_zero_left h₀ hsa' hsq'
 
-/-- `exists_timelike_iff_of_ne_zero` with `h₀ ∧ h₁` weakened to `h₀ ∨ h₁`: each of the two hypotheses is
-individually superfluous (only `g₀ = g₁ = 0` fails, see
+/-- `exists_timelike_iff_of_ne_zero` with `h₀ ∧ h₁` weakened to `h₀ ∨ h₁`: each of the two
+hypotheses is individually superfluous (only `g₀ = g₁ = 0` fails, see
 `exists_timelike_iff_needs_a_real_place`). -/
 theorem exists_timelike_iff_of_or (g₀ g₁ : ℝ) (g : ℂ) (h : g₀ ≠ 0 ∨ g₁ ≠ 0) :
     (∃ E, IsSelfAdjointFor (twisted g₀ g₁ g) E ∧ E * E = -1) ↔ g₀ * g₁ < 0 := by

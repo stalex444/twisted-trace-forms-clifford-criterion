@@ -9,8 +9,8 @@ public import TwistedClifford.Torus
 
 * `commutant_scalar_aux` — a matrix commuting with four pairwise anticommuting matrices of squares
   `+1, +1, +1, -1` on `ℂ⁴` is a scalar.
-* `form_unique_of_det_ne_zero` — if `E` is a Clifford set for a nondegenerate Hermitian `G`, any Hermitian `G'`
-  for which every `E i` is self-adjoint is a real multiple of `G`.
+* `form_unique_of_det_ne_zero` — if `E` is a Clifford set for a nondegenerate Hermitian `G`, any
+  Hermitian `G'` for which every `E i` is self-adjoint is a real multiple of `G`.
 
 Route for `commutant_scalar_aux`: with `A = E 0`, `K = E 2 * E 3`, `B = E 1`, `L = I • (E 1 * E 2)`,
 `A` and `K` are commuting involutions, `B` flips the sign of `A` and fixes `K`, `L` fixes `A` and
@@ -208,7 +208,8 @@ theorem commutant_scalar_aux {E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ}
 
 /-- If `E` is a Clifford set for the nondegenerate Hermitian form `G`, then any Hermitian `G'`
 for which every `E i` is self-adjoint is a real multiple of `G`. -/
-theorem form_unique_of_det_ne_zero {G G' : Matrix (Fin 4) (Fin 4) ℂ} {E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ}
+theorem form_unique_of_det_ne_zero {G G' : Matrix (Fin 4) (Fin 4) ℂ}
+    {E : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ}
     (hG : Gᴴ = G) (hG' : G'ᴴ = G') (hdet : G.det ≠ 0) (h : IsCliffordFor G E)
     (h' : ∀ i, IsSelfAdjointFor G' (E i)) : ∃ c : ℝ, G' = (c : ℂ) • G := by
   obtain ⟨hsa, hsq, hac⟩ := h

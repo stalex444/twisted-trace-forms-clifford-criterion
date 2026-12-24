@@ -1,7 +1,7 @@
-BUILD RECORD - twisted-trace-clifford
+BUILD RECORD - twisted-trace-forms-clifford-criterion
 
 Toolchain: leanprover/lean4:v4.35.0-rc2; Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 (lake-manifest.json).
-Machine: macOS, Apple silicon. Date: 2026-12-23 19:17 UTC. All commands run with PATH=/usr/bin:$PATH.
+Machine: macOS, Apple silicon. Date: 2026-12-24 00:21 UTC. All commands run with PATH=/usr/bin:$PATH.
 .lake/packages is a symlink to another local checkout holding the built Mathlib at this pin; it is not part of the repository.
 
 lake build (targets TwistedClifford, Challenge, Solution), exit 0, last lines:
@@ -54,7 +54,7 @@ the eleven names of comparator.json, permitted axioms propext, Quot.sound, Class
   Running Lean default kernel on solution
   Lean default kernel accepts the solution
   Your solution is okay!
-  real 246.10
+  real 81.30
 
 grep -nw -E 'sorry|axiom|native_decide|unsafe|sorryAx|implemented_by|extern|admit' Solution.lean Axioms.lean TwistedClifford/*.lean:
   no match (grep exit 1). The same word 'sorry' occurs on 11 lines of Challenge.lean, the placeholders.
@@ -64,26 +64,26 @@ normalized (count in Challenge, count in Solution, result):
   11 11 IDENTICAL
 
 Module headers: files not beginning with 'module': (none if empty).
-Line counts: Challenge.lean 202; largest Lean file TwistedClifford/Controls.lean 844.
+Line counts: Challenge.lean 202; largest Lean file TwistedClifford/Controls.lean 849.
 
 sha256 of the files of the repository (this file excepted):
   2ca33c048cb3c737643c1e8843833d55ea84fc32a6418a700b019d11d5abf435  .github/workflows/palomar-preflight.yml
   b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e  .gitignore
   84af2f2819b935d4a292f6b903018a01670750bd2cb09909fb59650ed6b1f9df  Axioms.lean
-  7ceb1ae90538afdd3fa81760eb88798245e23695b5fddaf194b22d5c77f6dd43  Challenge.lean
+  33cf2f72374d5da17991e13b8678aae23cf2ddfaff1f705faf180fbd56827480  Challenge.lean
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb  LICENSE
-  9674a5e68951c6ddfa03b6fe6eedfaecdec37ad5a123493a784241937c6db043  README.md
-  f3a1a2082f7b19d77178675577fbe870f76171c1681262a17e855062ee411bec  Solution.lean
-  3aacc6ed5a3f77c58a2eb5666766a9889d54ed94484ff996d143f3ffa978c601  TwistedClifford/Controls.lean
+  8cc843fb5e3b6f49a790fe205a3a817eba242a8c2cabdf2bb702c678a708350e  README.md
+  81c90376f7d2093cba9a2c9c73e4378c12f402ee0a213bdd21e003c837d33287  Solution.lean
+  c50766d4bf9a8c3104cb3f877d544586e27002fb1951a497b5dab44f1307abbc  TwistedClifford/Controls.lean
   17e06a6758f8bd3340f2420dd1b54a31ed09d3509a25e52a3836751ae593b21b  TwistedClifford/Defs.lean
   e653ec7fde6e83da805bdb8e2adfbd6b2dd2e9666eb06033aeb087b6f5043e40  TwistedClifford/Existence.lean
-  47b11614e8e3b3389fbda7e7978e990ae4bae195068a3e8d7cf49aed35ee4027  TwistedClifford/Main.lean
+  527a56b2f17d32641a178be8b47256055bdc2d472f639e3345ec3d551db6a4ec  TwistedClifford/Main.lean
   79165afa0453c458d940c2c6f7f22d693c1b6e6dd86dff6c00dec5daa3221eec  TwistedClifford/NonExistence.lean
   8d2c77811175bb9c996ad7223fac9bcdcef5df4a03da9e1f3d715730a518d2ca  TwistedClifford/Quartic.lean
-  1f438042e27c793b9a84156818ca05acfc7ee53524e97dfbcfd689c6258f6036  TwistedClifford/Torus.lean
-  deb2d0568fccae742df20b1bc9da578b9347deeed0f025038beaa083e550a456  TwistedClifford/Unique.lean
+  de5cc26a154d6fa5a04db5379ff67cebf24e6c50cde7ef6c5d29037b6a0463fa  TwistedClifford/Torus.lean
+  c7ffdc080ac5ac639a4b17760925ba219c3bc21f8edcb37cddbe342c4fa2f79e  TwistedClifford/Unique.lean
   17348ae49d25834a5b14e65b009191bf5a8d870cce275ef8b2f0064178ad8f7b  comparator.json
-  dfb83db961fc550839efcae78e13979ca63734a6e18e25d57e6ac40dd1a981cd  formalization.yaml
+  37b033f91327ef4af97786a31e929fad0910a34ca9de8ece9e422cc592f10910  formalization.yaml
   c994883241b8ca945e1f0021a1485f0f9818363cbc11f2e0a2e5dfeec895ef9f  lake-manifest.json
   e9398def083baa2990ef2b8daf3a3ca077bf8ec3b02a9ec261fc44223bdd9474  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain

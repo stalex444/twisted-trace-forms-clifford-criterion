@@ -16,7 +16,7 @@ diagonal matrix
 Main results (all over `ℂ`, `G : Matrix (Fin 4) (Fin 4) ℂ`):
 
 * `skewI_iff` — for ANY square matrix `A`, `(I • A)ᴴ * G + G * (I • A) = 0 ↔ Aᴴ * G = G * A`
-  (`I`-skewness of the compact torus is `G`-"normality" of the split torus).
+  (`I • A` is skew for `G` exactly when `A` is self-adjoint for `G`).
 * `diag_comm_iff` — for ANY diagonal `d`, `(diagonal d)ᴴ * G = G * diagonal d ↔
   ∀ i j, (star (d i) - d j) * G i j = 0` (entrywise reading).
 * `torus_comm_iff_aux` — `(∀ x, (D x)ᴴ * G = G * D x) ↔ IsTwisted G`, where `IsTwisted G`
@@ -50,7 +50,7 @@ noncomputable section
 section General
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- `I`-skewness of `A` with respect to `G` is `G`-normality of `A`: `Aᴴ G = G A`. -/
+/-- `I • A` is skew for `G` exactly when `A` is self-adjoint for `G`: `Aᴴ G = G A`. -/
 theorem skewI_iff (A G : Matrix n n ℂ) :
     (I • A)ᴴ * G + G * (I • A) = 0 ↔ Aᴴ * G = G * A := by
   have hI : (star I : ℂ) = -I := by rw [Complex.star_def, Complex.conj_I]
@@ -217,11 +217,13 @@ theorem hermitian_T2 {G : Matrix (Fin 4) (Fin 4) ℂ} (hG : Gᴴ = G) :
     ((∀ x, (I • D x)ᴴ * G + G * (I • D x) = 0) ↔ (∀ x, (D x)ᴴ * G = G * D x)) ∧
     ((∀ x, (D x)ᴴ * G = G * D x) ↔ IsTwisted G) ∧
     (IsTwisted G ↔ ∃ g₀ g₁ : ℝ, ∃ g : ℂ, G = twisted g₀ g₁ g) :=
-  ⟨forall_congr' fun x => skewI_iff (D x) G, torus_comm_iff_aux G, isTwisted_iff_exists_twisted_aux hG⟩
+  ⟨forall_congr' fun x => skewI_iff (D x) G, torus_comm_iff_aux G,
+    isTwisted_iff_exists_twisted_aux hG⟩
 
 /-! ### The Hermitian commutant is a real 4-dimensional space -/
 
-/-- The real vector space of Hermitian forms `G` with `(D x)ᴴ G = G (D x)` for all torus elements. -/
+/-- The real vector space of Hermitian forms `G` with `(D x)ᴴ G = G (D x)` for all torus
+elements. -/
 def hermitianCommutant : Submodule ℝ (Matrix (Fin 4) (Fin 4) ℂ) where
   carrier := {G | Gᴴ = G ∧ ∀ x, (D x)ᴴ * G = G * D x}
   add_mem' := by

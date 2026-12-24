@@ -11,8 +11,9 @@ public import TwistedClifford.Controls
 The statements are those of `Challenge.lean`, word for word; the definitions are those of
 `TwistedClifford/Defs.lean`, which `Challenge.lean` carries byte-identically. The proofs:
 `TwistedClifford.Torus` (statements 1 and 2), `TwistedClifford.Existence`,
-`TwistedClifford.NonExistence`, `TwistedClifford.Quartic` and `TwistedClifford.Main` (the forms
-with every hypothesis), `TwistedClifford.Unique` (the scalar commutant) and
+`TwistedClifford.NonExistence`, `TwistedClifford.Quartic` and `TwistedClifford.Main` (statements
+3, 4 and 8 with every hypothesis, statement 9 for an arbitrary nonzero complex entry, and
+statement 10), `TwistedClifford.Unique` (the scalar commutant and the uniqueness of the form) and
 `TwistedClifford.Controls` (statement 5, the forms with the weakened hypotheses compared here,
 and the roots of the quartic).
 -/

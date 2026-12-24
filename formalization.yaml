@@ -13,7 +13,8 @@ project:
     self-adjoint for G when E^H G = G E. A Clifford set for G is four matrices,
     each self-adjoint for G, pairwise anticommuting, with squares +1, +1, +1,
     -1. The twisted trace form twisted g0 g1 g, for real g0, g1 and complex g,
-    is the Hermitian matrix diag(g0, g1) + [[0, g], [conj g, 0]]. (1) A matrix
+    is the Hermitian block-diagonal matrix with blocks diag(g0, g1) and [[0,
+    g], [conj g, 0]]. (1) A matrix
     G has (D x)^H G = G (D x) for every x exactly when it vanishes off the
     entries (0,0), (1,1), (2,3), (3,2); (2) the Hermitian ones are exactly the
     twisted trace forms. (3) If g0 or g1 is nonzero, a matrix E self-adjoint
@@ -34,8 +35,9 @@ project:
     for which the generators are self-adjoint (Besnard and Bizi 2018,
     Proposition 7; Sanders 2010, Theorem 3.5 and its proof, with squares
     +1, -1, -1, -1); statements 1 and 2 are the case E = C^4, with fixed
-    algebra R x R x C, of the description of the Hermitian forms compatible with an etale algebra with
-    involution as scaled trace forms (Bayer-Fluckiger, Lee and Parimala 2018).
+    algebra R x R x C, of the description of the Hermitian forms compatible
+    with an etale algebra with involution as scaled trace forms
+    (Bayer-Fluckiger, Lee and Parimala 2018).
     All are proved here independently, in coordinates, without the Clifford
     algebra library of Mathlib. Statements 4 and 8, which state the criterion
     in terms of the two real entries of a twisted trace form, and the
@@ -213,19 +215,18 @@ sources:
       The source Besnard and Bizi name for the existence construction before
       their Proposition 7 ("essentially in [Rob 88]", "Robinson's transfert
       principle") and for their Proposition 8 ("Robinson's alternative",
-      "implicit in [Rob 88]"). Its
-      abstract states that the space of spinors of a 2m-dimensional real
+      "implicit in [Rob 88]"). Its abstract states that the space of spinors
+      of a 2m-dimensional real
       inner product space carries a canonical Hermitian form determined
       uniquely up to real multiples. Only the abstract was read; the body was
       not.
-
   - title: "mth roots of H-selfadjoint matrices"
     authors:
-      - "Groenewald"
-      - "Janse van Rensburg"
-      - "Ran"
-      - "Theron"
-      - "van Straaten"
+      - "G. J. Groenewald"
+      - "D. B. Janse van Rensburg"
+      - "A. C. M. Ran"
+      - "F. Theron"
+      - "M. van Straaten"
     id: "arXiv:2007.13396"
     type: "paper"
     location: "Section 1.3, Theorem 1.1 (arXiv v1)"
@@ -233,7 +234,7 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Quotes, as well known, the canonical form of a pair (A, H) with H
-      invertible Hermitian and A selfadjoint for H, in which a sign +1 or -1
+      invertible Hermitian and A self-adjoint for H, in which a sign +1 or -1
       is attached to each block with a real eigenvalue (the sign
       characteristic), and refers to Gohberg, Lancaster and Rodman,
       Indefinite Linear Algebra and Applications (Birkhauser 2005), Chapter
@@ -252,14 +253,16 @@ status:
     IsCliffordFor byte-identically with TwistedClifford/Defs.lean and imports
     Mathlib only. Proved in the repository, not compared: the explicit
     Clifford set canE for twisted 1 (-1) 1 (TwistedClifford.canE_clifford);
-    the forms of statements 3, 4, 7, 8 and 9 with fuller hypotheses
+    the forms of statements 3, 4, 7 and 8 with fuller hypotheses
     (TwistedClifford.exists_timelike_iff_of_ne_zero,
     TwistedClifford.exists_clifford_iff_of_ne_zero,
     TwistedClifford.form_unique_of_det_ne_zero,
-    TwistedClifford.torus_clifford_iff_of_det_ne_zero,
-    TwistedClifford.quartic_tick_clifford_of_ne_zero), from which the
+    TwistedClifford.torus_clifford_iff_of_det_ne_zero) and statement 9 for an
+    arbitrary nonzero complex entry in place of a root
+    (TwistedClifford.quartic_tick_clifford_of_ne_zero), from which the
     compared forms are derived (the declarations Solution.lean cites, with
-    names ending _aux, _of_or, _of_g, _of_ne_zero, _at_root); statement 1 for a single x with x1 != x2 and z
+    names ending _aux, _of_or, _of_g, _of_ne_zero, _at_root); statement 1 for
+    a single x with x1 != x2 and z
     non-real, so that one generic multiplication already forces the pattern
     (TwistedClifford.torus_comm_iff_single); the real dimension 4 of the
     space of Hermitian matrices of statement 2
@@ -268,7 +271,9 @@ status:
     1 is negative (TwistedClifford.quartic_roots_mul_neg) and the quartic has
     at most two real roots (TwistedClifford.quartic_at_most_two_real_roots);
     and controls showing that hypotheses are used
-    (TwistedClifford/Controls.lean): statement 6 fails when any one of the
+    (TwistedClifford/Controls.lean): statement 2 fails without the Hermitian
+    hypothesis (TwistedClifford.isTwisted_iff_exists_twisted_needs_hG),
+    statement 6 fails when any one of the
     four commutation hypotheses is dropped
     (TwistedClifford.commutant_scalar_needs_each), statement 4 fails for g =
     0 (TwistedClifford.exists_clifford_iff_needs_hg), statement 3 fails for
@@ -319,7 +324,10 @@ fidelity:
     number field, its embeddings and its trace form do not appear; D x =
     diagonal (x1, x2, z, conj z) is the image of multiplication by an element
     of R x R x C, and twisted g0 g1 g is the Gram matrix of the scaled trace
-    form T_a for a = (g0, g1, g) in the coordinates (s1, s2, s3, conj s3).
+    form T_a for a = (g0, g1, g) in the coordinates (s1, s2, s3, conj s3), in
+    the sense T_a(x, y) = x^T G conj(y); in the convention u^* G v of (b) the
+    twist is (g0, g1, conj g). Every compared statement is unchanged when g
+    is replaced by conj g.
     (b) SELF-ADJOINT. IsSelfAdjointFor G E is E^H G = G E, with E^H the
     conjugate transpose: E is self-adjoint for the sesquilinear form (u, v)
     -> u^* G v. G is an arbitrary matrix in the definition; the Hermitian
@@ -433,7 +441,7 @@ related_formalizations:
       Physlib (formerly PhysLean), head of the default branch on 2026-12-22.
       Physlib/Relativity/CliffordAlgebra.lean defines the Dirac matrices as
       4 x 4 complex matrices with squares +1, -1, -1, -1 and proves their
-      anticommutation (gamma_anticomm), the linear independence over R of
+      anticommutation (γ_anticomm), the linear independence over R of
       their sixteen ordered products, and the isomorphism of the real algebra
       they generate with Mathlib's CliffordAlgebra.
       PhyslibAlpha/Particles/QED/GammaMatrices.lean proves (gamma^mu)^H =

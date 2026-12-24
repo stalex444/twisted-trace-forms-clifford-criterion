@@ -24,9 +24,9 @@ This repository proves, in Lean 4 with Mathlib:
 
 The entry is **source-based**. The scalar commutant and the uniqueness of the form are classical
 facts about the Dirac matrices, and the description of the compatible forms is the case of fixed
-algebra ℝ × ℝ × ℂ of a known result; they are proved here independently, with explicit 4 × 4 matrices. The criterion in
-terms of the two real entries, and the quartic instance, were not found stated in the literature
-searched (section 3).
+algebra ℝ × ℝ × ℂ of a known result; they are proved here independently, with explicit 4 × 4
+matrices. The criterion in terms of the two real entries, and the quartic instance, were not found
+stated in the literature searched (section 3).
 
 The criterion joins two results printed separately: the Hermitian forms compatible with a maximal
 torus of a unitary group are scaled trace forms (Bayer-Fluckiger–Lee–Parimala, after
@@ -91,7 +91,8 @@ E = [[0, b], [c, 0]] ⊕ diag(i, −i), with b = √(−g₀g₁)/g₀ and c = �
 **Non-existence (statements 3, 4, 10).** If E is self-adjoint for G and E² = −1, then
 Eᴴ G E = −G, so the form takes opposite values at u and Eu. When g₀, g₁ > 0 there is a vector u in
 the span of the two real coordinates, with positive value, for which Eu satisfies
-(Eu)₂ = g · (Eu)₃; on such vectors the form is nonnegative, a contradiction. The case g₀, g₁ < 0
+(Eu)₂ = g · (Eu)₃ (coordinates numbered 0 to 3, as for the entries of G); on such vectors the form
+is nonnegative, a contradiction. The case g₀, g₁ < 0
 follows by replacing G with −G. In statement 3, when one of g₀, g₁ is zero, the same argument is
 run with a vector u whose coordinate at the zero entry vanishes and which satisfies u₂ = g · u₃
 (`no_timelike_zero_pos`, `no_timelike_zero_left`, `no_timelike_zero_right`). In statement 4, when
@@ -116,13 +117,14 @@ E i, so it is a scalar c by statement 6, and c is real because G and G′ are He
 
 **The quartic (statements 9, 11).** For distinct real roots, (r₀ + r₁)(r₀² + r₁²) = 1, so
 r₀ + r₁ > 0; a nonnegative root is greater than 1, so two nonnegative roots would make the left
-side greater than 1; hence r₀r₁ < 0 (`quartic_roots_mul_neg`). A complex root is nonzero. The real roots exist by the
-intermediate value theorem; a non-real root is a root of x² + (r₀ + r₁)x + (r₀ + r₁)² − r₀r₁, the
-quadratic factor complementary to the two real roots, whose discriminant 4r₀r₁ − 3(r₀ + r₁)² is
-negative (`quartic_nonreal_root`).
+side greater than 1; hence r₀r₁ < 0 (`quartic_roots_mul_neg`). A complex root is nonzero. The real
+roots exist by the intermediate value theorem; a non-real root is a root of
+x² + (r₀ + r₁)x + (r₀ + r₁)² − r₀r₁, the quadratic factor complementary to the two real roots,
+whose discriminant 4r₀r₁ − 3(r₀ + r₁)² is negative (`quartic_nonreal_root`).
 
-**Controls (not compared, `TwistedClifford/Controls.lean`).** Statement 6 fails when any one of the
-four commutation hypotheses is dropped (`commutant_scalar_needs_each`); statement 4 fails for
+**Controls (not compared, `TwistedClifford/Controls.lean`).** Statement 2 fails without the
+Hermitian hypothesis (`isTwisted_iff_exists_twisted_needs_hG`); statement 6 fails when any one of
+the four commutation hypotheses is dropped (`commutant_scalar_needs_each`); statement 4 fails for
 g = 0 (`exists_clifford_iff_needs_hg`); statement 3 fails for g₀ = g₁ = 0
 (`exists_timelike_iff_needs_a_real_place`); statement 7 fails for G = 0 and without either
 Hermitian hypothesis (`form_unique_needs_det`, `form_unique_needs_hG`, `form_unique_needs_hG'`);
@@ -141,10 +143,11 @@ statement 8 fails for G = 0 and without the Hermitian hypothesis (`torus_cliffor
   for which the vectors act as self-adjoint operators is unique up to a nonzero real factor
   (Besnard and Bizi 2018, Proposition 7, for the canonical real structure; they call their
   existence construction "essentially in" Robinson 1988 and leave the uniqueness proof to the
-  reader; the abstract of Robinson 1988 states the uniqueness up to real multiples). Pauli's route (1936, equation (10) and the lines after it) is the one used
-  here: the scalar commutant, then reality from the Hermitian conditions. For generators with
-  squares +1, −1, −1, −1 this form is the Dirac adjoint (Sanders 2010, Theorem 3.5 and its
-  proof, where a positivity condition makes the factor positive).
+  reader; the abstract of Robinson 1988 states the uniqueness up to real multiples). Pauli's route
+  (1936, equation (10) and the lines after it) is the one used here: the scalar commutant, then
+  reality from the Hermitian conditions. For generators with squares +1, −1, −1, −1 this form is
+  the Dirac adjoint (Sanders 2010, Theorem 3.5 and its proof, where a positivity condition makes
+  the factor positive).
 * **Zero or nondegenerate (statement 5)** is the irreducibility of the four matrices on ℂ⁴ applied
   to the kernel of G. It was not found stated separately.
 * **The compatible forms (statements 1 and 2)** are the case E = ℂ⁴, with fixed algebra
@@ -153,17 +156,17 @@ statement 8 fails for G = 0 and without the Hermitian hypothesis (`torus_cliffor
   Lee and Parimala 2018, Section 1.2 and the proof of Proposition 1.4.1, for nondegenerate forms;
   Prasad and Rapinchuk 2010, Proposition 7.1 and the first paragraph of its proof, for symmetric
   bilinear forms, degenerate ones included). In matrix terms, statements 1 and 2 for invertible
-  Hermitian G and the signature rule are the diagonalizable case of the canonical form of a matrix that is
-  selfadjoint for an indefinite Hermitian form, where a sign ±1 is attached to each real eigenvalue
-  (the sign characteristic; see Theorem 1.1 of Groenewald et al., arXiv:2007.13396, which refers to
-  Gohberg, Lancaster and Rodman, Indefinite Linear Algebra and Applications, 2005, Chapter 5; the
-  book was not opened).
+  Hermitian G and the signature rule are the diagonalizable case of the canonical form of a matrix
+  that is self-adjoint for an indefinite Hermitian form, where a sign ±1 is attached to each real
+  eigenvalue (the sign characteristic; see Theorem 1.1 of Groenewald et al., arXiv:2007.13396,
+  which refers to Gohberg, Lancaster and Rodman, Indefinite Linear Algebra and Applications, 2005,
+  Chapter 5; the book was not opened).
 * **The signature.** Over ℝ the form T_a, for invertible a, has signature (ρ + r_a, ρ + s_a), with
   ρ the number of pairs of factors exchanged by the involution and r_a, s_a the numbers of positive
-  and negative coefficients of a at the other factors (Bayer-Fluckiger, Lee and Parimala 2018, Proposition 3.4.2
-  and its proof; the law is in the proof). For a quartic field with two real places and one complex
-  place, ρ = 1: for invertible a the form is (2, 2) when the twist has opposite signs at the real
-  places and (3, 1) or (1, 3) when it has equal signs.
+  and negative coefficients of a at the other factors (Bayer-Fluckiger, Lee and Parimala 2018,
+  Proposition 3.4.2 and its proof; the law is in the proof). For a quartic field with two real
+  places and one complex place, ρ = 1: for invertible a the form is (2, 2) when the twist has
+  opposite signs at the real places and (3, 1) or (1, 3) when it has equal signs.
 * **Clifford set and neutral form.** A nondegenerate Hermitian form with an operator U whose
   adjoint U^× for the form satisfies U^×U = −1 is neutral (Besnard and Bizi 2018, Lemma 3); this
   is the idea of the "only if" halves of statements 3 and 4 for nondegenerate forms; the Lean
@@ -176,19 +179,22 @@ statement 8 fails for G = 0 and without the Hermitian hypothesis (`torus_cliffor
   a twisted trace form, and the instances 9 and 10 were searched for (web and arXiv queries on
   2026-12-22, and full-text searches of Bayer-Fluckiger–Lee–Parimala and Prasad–Rapinchuk for
   "Clifford", "anticommut", "Dirac" and "gamma matri") and not found. The "if" half of statement
-  3 is an explicit matrix and is this work's. Statements 4 and 8 are the composition of the two preceding
-  items; whether the composition is new is not known beyond that search.
-* **What is not claimed.** The four matrices of a Clifford set and their six commutators close on a
-  ten-dimensional Lie algebra, so(3, 2); the fifteen-dimensional su(2, 2) ≅ so(4, 2) is spanned by
-  further products. No statement about these Lie algebras is formalized here.
+  3 is an explicit matrix and is this work's. Statements 4 and 8 are the composition of the two
+  preceding items; whether the composition is new is not known beyond that search.
+* **What is not claimed.** The four matrices of a Clifford set and their six commutators span a
+  ten-dimensional real Lie algebra isomorphic to so(3, 2). For a nonzero Hermitian G with a
+  Clifford set, the special unitary algebra of G, su(2, 2) ≅ so(4, 2), of dimension fifteen, is
+  the real span of iEᵢ, EᵢEⱼ, EᵢEⱼEₖ and iE₀E₁E₂E₃ (distinct indices); the Eᵢ themselves are
+  self-adjoint for G and are not in it. No statement about these Lie algebras is formalized here.
 * **Read levels.** In Besnard–Bizi, Sanders, Bayer-Fluckiger–Lee–Parimala and Prasad–Rapinchuk
   (arXiv versions) and in Trautman (author's posted copy) the cited statements, and their
   proofs where the source gives one, were read in the full texts; the papers were not read from
   beginning to end. The full-text term searches are the two named in the "Not found" item. Of
-  Groenewald et al., Theorem 1.1 was read (arXiv v1). Pauli 1936 was read only as text snippets returned by
-  a full-text search of the scanned reprint in his Collected Scientific Papers: no page image and
-  no continuous page was seen, the statement of Lemme 7 was assembled from overlapping snippets,
-  and its page was not determined. Of Robinson 1988 only the abstract was read.
+  Groenewald et al., Theorem 1.1 was read (arXiv v1). Pauli 1936 was read only as text snippets
+  returned by a full-text search of the scanned reprint in his Collected Scientific Papers: no
+  page image and no continuous page was seen, the statement of Lemme 7 was assembled from
+  overlapping snippets, and its page was not determined. Of Robinson 1988 only the abstract was
+  read.
 * **Other formalizations.** The proofs use Mathlib's matrices and complex numbers, not its
   `CliffordAlgebra`. A case-insensitive search of every `.lean` file of the pinned Mathlib found no
   Dirac, gamma or Pauli matrices ("dirac" occurs only for the Dirac measure and delta, "pauli" only
@@ -211,8 +217,8 @@ statement 8 fails for G = 0 and without the Hermitian hypothesis (`torus_cliffor
   (`scripts/check_defs.sh`).
 * `TwistedClifford/Torus.lean`: statements 1 and 2.
 * `TwistedClifford/Existence.lean`, `TwistedClifford/NonExistence.lean`,
-  `TwistedClifford/Quartic.lean`, `TwistedClifford/Main.lean`: statements 3, 4, 8 and 9 with every
-  hypothesis, and statement 10.
+  `TwistedClifford/Quartic.lean`, `TwistedClifford/Main.lean`: statements 3, 4 and 8 with every
+  hypothesis, statement 9 for an arbitrary nonzero complex entry, and statement 10.
 * `TwistedClifford/Unique.lean`: the scalar commutant and the uniqueness of the form.
 * `TwistedClifford/Controls.lean`: statement 5, the forms with the weakened hypotheses that are
   compared, the roots of the quartic, and the controls.
@@ -241,10 +247,10 @@ of the registry's Comparator.
 The author's framework, Pisot Dimensional Theory, reads Q, the real root greater than 1 of
 x⁴ = x + 1, physically: multiplication by Q is its quartic tick, the trace form of the field ℚ(Q),
 of signature (3, 1), is its spacetime metric, and the twist of the Hermitian trace form on the four
-embeddings of ℚ(Q) is the tick Q itself. Q is positive at one real place and negative at the other. On
-that reading statement 9 says that the tick-twisted form carries four Clifford generators with the
-signs of the metric, statement 7 that it is the only Hermitian form, up to a real scale, for which
-they are self-adjoint, and statement 10 that the untwisted form carries none. These are
+embeddings of ℚ(Q) is the tick Q itself. Q is positive at one real place and negative at the
+other. On that reading statement 9 says that the tick-twisted form carries four Clifford generators
+with the signs of the metric, statement 7 that it is the only Hermitian form, up to a real scale,
+for which they are self-adjoint, and statement 10 that the untwisted form carries none. These are
 identifications of the framework, the same kind of statement as "the metric tensor is spacetime
 geometry".
 
@@ -264,8 +270,8 @@ Licence: MIT (`LICENSE`).
   arXiv:1410.5067.
 * F. Besnard, N. Bizi, On the definition of spacetimes in noncommutative geometry: Part I, J. Geom.
   Phys. 123 (2018) 292–309, doi:10.1016/j.geomphys.2017.09.008, arXiv:1611.07830.
-* Groenewald, Janse van Rensburg, Ran, Theron, van Straaten, mth roots of H-selfadjoint matrices,
-  arXiv:2007.13396.
+* G. J. Groenewald, D. B. Janse van Rensburg, A. C. M. Ran, F. Theron, M. van Straaten, mth roots
+  of H-selfadjoint matrices, arXiv:2007.13396.
 * W. Pauli, Contributions mathématiques à la théorie des matrices de Dirac, Ann. Inst. H. Poincaré
   6 (1936) 109–136.
 * G. Prasad, A. S. Rapinchuk, Local-global principles for embedding of fields with involution into
